@@ -40,6 +40,9 @@ try {
   await shot("collection-empty");
   await click("Мебель");
   await shot("catalog");
+  await click("Добавить");
+  await button("Добавить · Кружка").first().click();
+  await click("К комнате");
   await click("Сверху");
   const box = await page.locator(".roomEditor canvas").boundingBox();
   const unit = Math.min(box.width / 7.4, box.height / 7.5);

@@ -25,6 +25,7 @@ try {
   assert.equal((await fetch(url + "/.env.local")).status, 403);
   for (const path of [
     "/.rost-private/ai.sqlite",
+    "/.rost-private/backups.sqlite",
     "/.rost-private/models/Xenova/multilingual-e5-small/config.json",
   ]) {
     const response = await fetch(url + path);
@@ -41,7 +42,7 @@ try {
 
   const ready = async () => {
     await page.getByText("Создай аватара").waitFor();
-    assert.equal(await page.locator("input[type=password]").count(), 0);
+    assert.equal(await page.locator("input[type=password]:visible").count(), 0);
   };
   await ready();
   const marker = crypto.randomUUID();

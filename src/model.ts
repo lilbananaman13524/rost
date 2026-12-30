@@ -57,6 +57,8 @@ export const rule = z
     id: name,
     title: name,
     description: z.string().trim().max(2000).optional(),
+    important: z.boolean().optional(),
+    urgent: z.boolean().optional(),
     noXP: z.boolean().optional(),
     preliminary: z.boolean().optional(),
     estimate: z.enum(["pending", "manual", "ai"]).optional(),
@@ -87,7 +89,7 @@ export function task(start = day()): Rule {
     id: uid(),
     title: "",
     stage: "Основной этап",
-    skill: "Программирование",
+    skill: "Личные задачи",
     activity: "Практика",
     scale: 2,
     difficulty: 2,
@@ -144,7 +146,6 @@ const occurrence = rule
     origin: date,
     plan: z.string(),
     undated: z.boolean().optional(),
-    important: z.boolean().optional(),
     customized: z.boolean().optional(),
     hidden: z.boolean().optional(),
     createdAt: z.iso.datetime().optional(),
@@ -312,6 +313,15 @@ export const schema = z
     "Invalid room arrangement",
   );
 export type State = z.infer<typeof schema>;
+export const skills = [
+  "Личные задачи",
+  "Обучение",
+  "Общение",
+  "Творчество",
+  "Саморазвитие",
+  "Развлечение",
+  "Повседневные дела",
+];
 export function fresh(): State {
   return {
     version: 1,
@@ -321,6 +331,21 @@ export function fresh(): State {
     user: "Саша",
     gender: null,
     appearance: {},
+    roomKit: {
+      hidden: [
+        "desk.mug",
+        "desk.pencils",
+        "desk.speaker",
+        "desk.succulent",
+        "desk.diary",
+        "rear.cactus",
+        "rear.vase",
+        "rear.radio",
+        "rear.lantern",
+        "rear.rocket",
+        "rear.stack",
+      ],
+    },
     look: keys.map(() => 0),
     dark: false,
     sound: true,
@@ -331,14 +356,7 @@ export function fresh(): State {
     events: [],
     moods: [],
     slots: {},
-    skills: [
-      "Программирование",
-      "Чтение",
-      "Рисование",
-      "Музыка",
-      "Общение",
-      "Координация",
-    ],
+    skills: [...skills],
     activities: [
       "Практика",
       "Изучение",

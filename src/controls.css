@@ -1,0 +1,182 @@
+main,
+main * {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--fg);
+}
+main :is(input, textarea, [contenteditable="true"], code, pre) {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+main .dateControl > button,
+main .install button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--fg);
+  width: 100%;
+  min-height: 44px;
+}
+main .install {
+  margin: 8px 0 14px;
+}
+main .install button {
+  background: var(--tint);
+}
+main .dateControl dialog {
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  width: min(94vw, 360px);
+  padding: 0;
+  box-shadow: 0 12px 60px #132f2933;
+  margin: auto;
+}
+.dateControl dialog::backdrop {
+  background: #132f2966;
+}
+.datePanel {
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+}
+main .datePanel button {
+  color: var(--fg);
+  border: none;
+  background: none;
+  min-width: 0;
+  width: auto;
+  padding: 5px;
+  border-radius: 12px;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+}
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 2px;
+}
+.clockColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.clockColumns > div {
+  max-height: min(42dvh, 260px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  scrollbar-color: var(--sub) var(--card);
+}
+main .datePanel button[data-muted="true"] {
+  opacity: 0.5;
+}
+main .datePanel button:hover,
+main .viewSwitch button[aria-pressed="true"] {
+  background: var(--tint);
+}
+main .datePanel button:is([aria-pressed="true"], .primary) {
+  background: var(--fg);
+  color: var(--card);
+  opacity: 1;
+}
+main .viewSwitch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 12px 0;
+}
+main .viewSwitch button {
+  flex: 1;
+  background: none;
+  color: var(--fg);
+  padding: 9px 5px;
+  border-radius: 12px;
+  font-weight: 650;
+  font-size: clamp(13px, 3vw, 17px);
+}
+.quadrants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.quadrants > section {
+  min-width: 0;
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid #ca7155;
+  border-radius: 16px;
+  padding: 10px;
+  min-height: 126px;
+}
+.quadrants > section:nth-child(2) {
+  border-top-color: #699682;
+}
+.quadrants > section:nth-child(3) {
+  border-top-color: #ce9b4e;
+}
+.quadrants > section:nth-child(4) {
+  border-top-color: #9388ac;
+}
+.quadrants h3 {
+  font-size: 14px;
+  margin: 2px 0 10px;
+}
+.quadrants > section > details {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.quadrants > section > details > summary {
+  list-style: none;
+  overflow-wrap: anywhere;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  font-size: 14px;
+}
+.quadrants > section:has(> details[open]) {
+  grid-column: 1/-1;
+}
+main .datePanel button.primary {
+  padding: 8px 14px;
+}
+main input.backupSwitch {
+  appearance: none;
+  background: var(--line);
+  padding: 3px;
+  border: 0;
+  border-radius: 18px;
+  width: 46px;
+  height: 26px;
+  min-height: 0;
+  cursor: pointer;
+}
+main input.backupSwitch:checked {
+  background: #568573;
+}
+.backupSwitch:before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+}
+.backupSwitch:checked:before {
+  transform: translateX(20px);
+}

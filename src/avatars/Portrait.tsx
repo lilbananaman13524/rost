@@ -8,6 +8,7 @@ import { studio } from "./render";
 
 // Vertical center, half height, minimum half width and share of the height delta.
 const views = {
+  shoes: [0.18, 0.32, 0.4, 0],
   full: [1.124, 1.31, 0.69, 0.5],
   top: [1.405, 0.984, 0.68, 0.85],
   bottom: [0.625, 0.756, 0.52, 0.28],

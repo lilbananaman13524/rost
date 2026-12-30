@@ -1,3 +1,5 @@
+import { Install } from "./Install";
+import { DateTime } from "./DateTime";
 import "./validation";
 import { Backups, useBackups } from "./Backups";
 import { Cloud } from "./cloud";
@@ -134,6 +136,7 @@ import {
 import "./style.css";
 import "./interface.css";
 import "./planner.css";
+import "./controls.css";
 import "./avatars/portrait.css";
 const Portrait = lazy(() => import("./avatars/Portrait"));
 const Scene = lazy(() => import("./Scene"));
@@ -243,7 +246,6 @@ function Root({ initial }: { initial: State }) {
   );
 }
 function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
-  const copies = useBackups();
   const ai = __AI_TEST__ && enabled;
   const [backupCode, setBackupCode] = useState("");
   const [importFile, setImportFile] = useState<File>();
@@ -251,6 +253,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
   const [saved, set] = useState(initial);
   const [pending, setPending] = useState<Partial<Pick<State, Setting>>[]>([]);
   const s: State = Object.assign({}, saved, ...pending);
+  const copies = useBackups(s.step === 2);
   async function changeSetting(key: Setting, checked: boolean) {
     // Keep later taps visible while earlier IndexedDB transactions complete.
     const change = { [key]: checked };
@@ -541,6 +544,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
   });
   const [grouping, groupBy] = useState(0);
   const [difficultyFilter, filterDifficulty] = useState(0);
+  const [matrix, setMatrix] = useState(false);
   const [templatesOpen, showTemplates] = useState(false);
   const [copying, copyMode] = useState(false);
   const [routineId, editRoutine] = useState("");
@@ -636,7 +640,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
       rule = { ...rule, id: routineId };
       stopRoutine(d, routineId, true);
     }
-    const added = scheduleTask(d, rule, undated, important);
+    const added = scheduleTask(d, rule, undated, rule.important ?? important);
     if (viewCategory === "done" && !copying && added)
       complete(d, added.key, added.target);
     if (tab === 1) d.filters = { plan: "", stat: 0 };
@@ -937,7 +941,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
                   {difficulties[q.difficulty]}
                 </p>
                 <p>
-                  {q.skill} · {q.activity}
+                  {q.skill}
                   {!q.noXP && " · "}
                   {!q.noXP &&
                     q.weights.map((v, i) =>
@@ -1368,6 +1372,8 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
               if (withoutDate !== undefined)
                 setDraftRule({
                   ...task(due),
+                  noXP: true,
+                  important: viewCategory === "important",
                   title,
                   undated: withoutDate,
                   skill: "Личные задачи",
@@ -1390,6 +1396,8 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
                 useTemplate(
                   {
                     ...task(today),
+                    noXP: true,
+                    important: viewCategory === "important",
                     title: draftTitle,
                     skill: "Личные задачи",
                     activity: "Привычка",
@@ -1464,7 +1472,18 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
         )}
         {ai && <small>≈ означает предварительную оценку награды.</small>}
         <div className="results">
-          <h2>{brief ? "Сегодня и без даты" : heading}</h2>
+          {brief ? (
+            <h2>Сегодня и без даты</h2>
+          ) : (
+            <div className="viewSwitch">
+              <button aria-pressed={!matrix} onClick={() => setMatrix(false)}>
+                {heading}
+              </button>
+              <button aria-pressed={matrix} onClick={() => setMatrix(true)}>
+                Матрица Эйзенхауэра
+              </button>
+            </div>
+          )}
           {!brief && category === "next" && (
             <small>
               Для каждой серии показан ближайший будущий день и отдельно
@@ -1518,12 +1537,42 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
               change={(order, descending) => setSorting({ order, descending })}
             />
           )}
-          <TaskGroups
-            rows={visible}
-            mode={brief ? 0 : grouping}
-            plans={s.plans}
-            render={(list) => taskList(list, !brief && !!(term || filtering))}
-          />
+          {matrix && !brief ? (
+            <div className="quadrants">
+              {[
+                "Важно и срочно",
+                "Важно, не срочно",
+                "Неважно, но срочно",
+                "Неважно и не срочно",
+              ].map((title, i) => {
+                const items = visible.filter(
+                  (q) => (q.important ? 0 : 2) + (q.urgent ? 0 : 1) === i,
+                );
+                return (
+                  <section key={title}>
+                    <h3>
+                      {title}
+                      {" · "}
+                      {items.length}
+                    </h3>
+                    {items.map((q) => (
+                      <details key={q.key}>
+                        <summary>{q.title}</summary>
+                        {taskList([q], true)}
+                      </details>
+                    ))}
+                  </section>
+                );
+              })}
+            </div>
+          ) : (
+            <TaskGroups
+              rows={visible}
+              mode={brief ? 0 : grouping}
+              plans={s.plans}
+              render={(list) => taskList(list, !brief && !!(term || filtering))}
+            />
+          )}
         </div>
         <div className="related">
           <PlanList
@@ -1549,13 +1598,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
           <button aria-label="Назад" onClick={() => navigate(shift(date, -7))}>
             <ChevronLeft />
           </button>
-          <input
-            autoComplete="off"
-            type="date"
-            aria-label="Дата календаря"
-            value={date}
-            onChange={(e) => navigate(e.target.value)}
-          />
+          <DateTime label="Дата календаря" value={date} change={navigate} />
           <button aria-label="Вперёд" onClick={() => navigate(shift(date, 7))}>
             <ChevronRight />
           </button>
@@ -1848,6 +1891,8 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
                 : {
                     ...(draftRule ?? {
                       ...task(draftDate),
+                      noXP: true,
+                      important: viewCategory === "important",
                       days:
                         viewCategory === "habit" ? [0, 1, 2, 3, 4, 5, 6] : [],
                       skill: "Личные задачи",
@@ -2329,11 +2374,14 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
         {s.step < 2 ? (
           <>
             <h1>{s.step ? "Создай комнату" : "Создай аватара"}</h1>
+            {!s.step && <Install />}
             {setup(!s.step)}
             {__BACKUPS__ && !s.step && <Backups status={copies} setup />}
             <p className="privacy">
               <ShieldCheck size={18} />
-              {__BACKUPS__ ? "Прогресс хранится на устройстве. Включи автокопии в профиле, чтобы восстановить его при потере телефона." : "Прогресс хранится на устройстве. Резервную копию можно скачать в профиле."}
+              {__BACKUPS__
+                ? "После входа в мир зашифрованные копии автоматически отправляются на сервер. Сохрани код восстановления в профиле. Там же можно отключить отправку."
+                : "Прогресс хранится на устройстве. Резервную копию можно скачать в профиле."}
             </p>
           </>
         ) : panel === 0 && avatarDraft ? (
@@ -2397,6 +2445,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
                 {tab ? tabs[tab] : s.user + " · " + (s.worldName ?? "Мой мир")}
               </h1>
             )}
+            {tab === 0 && <Install />}
             {page()}
           </>
         )}

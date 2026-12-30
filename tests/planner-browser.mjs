@@ -24,6 +24,14 @@ try {
   p.setDefaultTimeout(11000);
   const click = (t) => p.getByText(t, { exact: true }).first().click();
   await p.goto("http://127.0.0.1:4296");
+  await p.locator(".install button").waitFor();
+  assert.equal(
+    await p
+      .locator("h1")
+      .first()
+      .evaluate((el) => getComputedStyle(el).userSelect),
+    "none",
+  );
   for (const t of ["Мужской", "Выбрать комнату", "Войти в мир", "Задачи"])
     await click(t);
   const shot = async (n) => {
@@ -38,6 +46,15 @@ try {
     .getByLabel("Новая задача", { exact: true })
     .fill("Подготовить рюкзак");
   await p.getByLabel("Настроить задачу", { exact: true }).click();
+  const toggle = p.getByLabel("Без XP", { exact: true });
+  assert.ok(await toggle.isChecked());
+  await toggle.uncheck();
+  await p.getByLabel("Важно", { exact: true }).check();
+  await p.getByLabel("Срочно", { exact: true }).check();
+  await p.getByRole("combobox", { name: "Навык" }).click();
+  assert.equal(await p.getByRole("option").count(), 7);
+  await p.getByRole("option", { name: "Обучение" }).click();
+  assert.equal(await p.getByText("Активность").count(), 0);
   const sliders = p.locator(".weights input[type=range]");
   const allocation = () =>
     sliders.evaluateAll((list) => list.map((el) => el.valueAsNumber));
@@ -59,6 +76,16 @@ try {
   await plain.locator("strong").getByText("Без XP").waitFor();
   await p.reload();
   await click("Задачи");
+  await click("Матрица Эйзенхауэра");
+  await p
+    .locator(".quadrants section")
+    .first()
+    .getByText("Подготовить рюкзак", { exact: true })
+    .first()
+    .waitFor();
+  await p.locator(".quadrants").scrollIntoViewIfNeeded();
+  await shot("matrix");
+  await click("Список задач");
   await plain.getByLabel("Выполнить", { exact: true }).click();
   await p
     .getByRole("status")
@@ -69,7 +96,23 @@ try {
   await click("Открытые");
   await click("+ Привычка");
   await title.fill("Записать идею");
-  await p.getByLabel("Время", { exact: true }).fill("09:30");
+  await toggle.uncheck();
+  await btn("Дата").click();
+  await shot("dateQA");
+  await p.locator("dialog[open]").getByText("Сегодня").click();
+  await btn("Время").click();
+  await p
+    .locator(".clockColumns>div")
+    .first()
+    .getByText("09", { exact: true })
+    .click();
+  await p
+    .locator(".clockColumns>div")
+    .last()
+    .getByText("30", { exact: true })
+    .click();
+  await shot("timeQA");
+  await click("Готово · 09:30");
   await click("+ Подзадача");
   await p.getByLabel("Подзадача 1", { exact: true }).fill("Выбрать тему");
   await p.locator(".measureToggle").click();

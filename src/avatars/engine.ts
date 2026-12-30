@@ -1,3 +1,4 @@
+import { footwear } from "./shoes";
 import { createMotion } from "../room/motion";
 import type { Resident } from "../room/behavior";
 import { wardrobe } from "../wardrobe/runtime";
@@ -186,6 +187,7 @@ async function instantiate(female: boolean) {
     activeBuild = id;
     motion?.refit();
   }
+  const shoes = footwear(bones, part.kicks);
   const clothes = wardrobe(part, female);
   const colored = hairMaterial(part.locks.material);
   materials.push(colored);
@@ -279,6 +281,7 @@ async function instantiate(female: boolean) {
         .set("#" + shade)
         .multiply(new T.Color().setRGB(21, 32, 20));
     undercoat.roughness = 0.74;
+    shoes.apply(choice(a, "shoes", female).id);
     clothes.apply(
       a.outfit,
       Number(activeBuild.slice(4)),
@@ -374,6 +377,7 @@ async function instantiate(female: boolean) {
     female,
     dispose() {
       motion?.dispose();
+      shoes.dispose();
       clothes.dispose();
       root.removeFromParent();
       owned.forEach((g) => g.dispose());

@@ -18,7 +18,7 @@ export const personalTemplates = [
   {
     ...task(),
     title: "Чтение",
-    skill: "Чтение",
+    skill: "Обучение",
     activity: "Практика",
     target: 15,
     unit: "мин",
@@ -27,7 +27,7 @@ export const personalTemplates = [
   {
     ...task(),
     title: "Прогулка",
-    skill: "Движение",
+    skill: "Саморазвитие",
     activity: "Прогулка",
     target: 20,
     unit: "мин",
@@ -36,7 +36,7 @@ export const personalTemplates = [
   {
     ...task(),
     title: "Набросок",
-    skill: "Рисование",
+    skill: "Творчество",
     activity: "Практика",
     weights: [0, 100, 0, 0, 0],
   },

@@ -1,4 +1,4 @@
-import {derive,unseal} from "./unlock.mjs";
+import { derive, unseal } from "./unlock.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { preview } from "vite";
@@ -44,7 +44,9 @@ const pressed = async (name) =>
     .getAttribute("aria-pressed");
 try {
   await page.goto("http://127.0.0.1:4191");
-  const status = await page.request.get("http://127.0.0.1:4191/api/v1/ai/status");
+  const status = await page.request.get(
+    "http://127.0.0.1:4191/api/v1/ai/status",
+  );
   assert.equal(status.status(), 404);
   await page.locator("canvas").nth(1).waitFor();
   await page.waitForTimeout(500);
@@ -54,12 +56,12 @@ try {
   await page.locator("canvas").waitFor();
   await page.waitForTimeout(500);
   await page.screenshot({ path: "node_modules/first.png" });
-  const portrait=await page.locator(".stage canvas").elementHandle();
+  const portrait = await page.locator(".stage canvas").elementHandle();
   await click("Цвет глаз");
   await page.locator('canvas[data-focus="eyes"]').waitFor();
   await page.locator(".stage canvas").press("ArrowLeft");
-  await page.getByLabel("Приблизить",{exact:true}).click();
-  await page.getByLabel("Вернуть камеру",{exact:true}).click();
+  await page.getByLabel("Приблизить", { exact: true }).click();
+  await page.getByLabel("Вернуть камеру", { exact: true }).click();
   await page.getByLabel("Цвет глаз · Зелёные").click();
   await page
     .locator('[aria-label="Цвет глаз · Зелёные"][aria-pressed=true]')
@@ -77,6 +79,21 @@ try {
     );
   }
   assert.equal(await page.getByLabel("Аксессуар · Очки").count(), 0);
+  await click("Обувь");
+  for (const name of [
+    "Кроссовки",
+    "Кеды",
+    "Лоферы",
+    "Ботинки",
+    "Туфли",
+    "Берцы",
+  ]) {
+    const button = page.getByLabel("Обувь · " + name, { exact: true });
+    await button.click();
+    await button.and(page.locator("[aria-pressed=true]")).waitFor();
+  }
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: "node_modules/shoes.png" });
   await click("Телосложение");
   assert.equal(await page.locator(".variants button").count(), 10);
   await page.locator(".variants button").nth(7).click();
@@ -88,7 +105,7 @@ try {
   await click("Глянец");
   await category("Шорты");
   await page.locator('canvas[data-focus="bottom"]').waitFor();
-  assert.ok(await portrait.evaluate(canvas=>canvas.isConnected));
+  assert.ok(await portrait.evaluate((canvas) => canvas.isConnected));
   await garment("Шорты").click();
   await category("Шапки");
   await garment("Шапка").click();
@@ -153,7 +170,8 @@ try {
   await click("Кровать");
   await click("Рейки");
   await click("К комнате");
-  await click("Кружка");
+  await click("Добавить");
+  await page.getByLabel("Добавить · Кружка", { exact: true }).first().click();
   assert.equal(await page.locator(".itemMenu .dyes").count(), 0);
   assert.equal(
     await page.locator(".itemMenu .designChoices button").count(),
@@ -214,7 +232,8 @@ try {
   await click("К комнате");
   await click("Сохранить");
   await click("Создать план");
-  await click("Применить шаблон");
+  await page.getByLabel("Название плана").fill("Основы Python");
+  await click("Составить по правилам");
   await click("Утвердить план");
   await click("Мир");
   await page.getByLabel("Выполнить", { exact: true }).first().click();
@@ -229,11 +248,16 @@ try {
   await click("Скачать резервную копию");
   const path = await (await download).path();
   const { readFile } = await import("node:fs/promises");
-  const file=JSON.parse(await readFile(path,"utf8"));
-  assert.deepEqual(Object.keys(file),["format","salt","token","wrapped"]);
-  const code=await page.getByLabel("Код последней копии").inputValue();
-  const saved=await unseal(await derive(code,file.salt),"rost-1-backup",file.token);
-  assert.equal(saved.appearance.outfit.top.finish,"gloss");
+  const file = JSON.parse(await readFile(path, "utf8"));
+  assert.deepEqual(Object.keys(file), ["format", "salt", "token", "wrapped"]);
+  const code = await page.getByLabel("Код последней копии").inputValue();
+  const saved = await unseal(
+    await derive(code, file.salt),
+    "rost-1-backup",
+    file.token,
+  );
+  assert.equal(saved.appearance.shoes, "shoe5");
+  assert.equal(saved.appearance.outfit.top.finish, "gloss");
   assert.equal(saved.room.sofa.turn, 1);
   assert.equal(saved.roomVariants["desk.mug"], 0);
   assert.equal(saved.roomVariants.bed, 2);
@@ -327,14 +351,8 @@ try {
       .locator(".rack")
       .evaluate((r) => r.scrollWidth <= r.clientWidth + 1),
   );
-  assert.equal(
-    await garment("Худи").count(),
-    1,
-  );
-  assert.equal(
-    await garment("Уличный").count(),
-    0,
-  );
+  assert.equal(await garment("Худи").count(), 1);
+  assert.equal(await garment("Уличный").count(), 0);
   assert.equal(
     await page
       .locator(".closet")
@@ -529,7 +547,9 @@ try {
   }
   await addFromList("Яблоки");
   await click("С датой");
-  await page.getByLabel("Дата задачи").fill("2035-09-10");
+  await page.getByRole("button", { name: "Дата задачи", exact: true }).click();
+  await page.getByLabel("Следующий месяц").click();
+  await page.locator("dialog[open] [data-muted=false]").nth(10).click();
   await addFromList("Апельсины");
   const sortTasks = page.getByLabel("Сортировка задач");
   const firstTask = page.locator("article b").first();
@@ -585,6 +605,7 @@ try {
     "Тест черновика",
   );
   await page.getByLabel("Описание", { exact: true }).clear();
+  await page.getByLabel("Без XP", { exact: true }).uncheck();
   await click("Оценить по правилам");
   await page.getByText(/^Сохранить ·/).click();
   const reading = page.locator("article").filter({ hasText: "Читать книгу" });
@@ -656,17 +677,21 @@ try {
   await page.getByLabel("Сократить анимации").press("Space");
   await page.locator("main.reduce").waitFor();
   // The switch reflects pending writes before the profile transaction commits.
-  await page.evaluate(()=>new Promise((resolve,reject)=>{
-    const request=indexedDB.open("rost-v1");
-    request.onerror=()=>reject(request.error);
-    request.onsuccess=()=>{
-      const db=request.result;
-      const store=db.transaction("data").objectStore("data");
-      const profile=store.get("profile");
-      store.transaction.oncomplete=()=>resolve(typeof profile.result==="string");
-      db.close();
-    };
-  }));
+  await page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const request = indexedDB.open("rost-v1");
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const store = db.transaction("data").objectStore("data");
+          const profile = store.get("profile");
+          store.transaction.oncomplete = () =>
+            resolve(typeof profile.result === "string");
+          db.close();
+        };
+      }),
+  );
   await page.reload();
   await page.locator("main.dark.reduce canvas").waitFor();
   assert.equal(

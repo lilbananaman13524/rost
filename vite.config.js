@@ -2,6 +2,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { defineConfig, loadEnv } from "vite";
 async function configureRoutes(server) {
   if (server.config.mode !== "ai-test") {
+    if (["development", "production", "pages"].includes(server.config.mode)) {
+      const { localBackups } = await import("./server/local-backups.js");
+      localBackups(server);
+    }
     server.middlewares.use((req, res, next) => {
       if (/^\/(?:api|auth|ai-admin)(?:[/?]|$)/.test(req.url)) {
         res.writeHead(404).end();
@@ -21,7 +25,10 @@ async function configureRoutes(server) {
   server.httpServer?.once("close", api.close);
 }
 export default defineConfig(({ mode }) => ({
-  define: { __AI_TEST__: mode === "ai-test", __BACKUPS__: mode === "pages" },
+  define: {
+    __AI_TEST__: mode === "ai-test",
+    __BACKUPS__: mode === "pages" || mode === "development",
+  },
   build: {
     outDir: mode === "ai-test" ? "node_modules/.cache/rost-ai-test" : "dist",
   },

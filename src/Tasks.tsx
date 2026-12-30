@@ -1,3 +1,4 @@
+import { DateTime } from "./DateTime";
 import { useState } from "react";
 import { Choice } from "./Forms";
 import {
@@ -287,16 +288,10 @@ export function QuickTask({
           </button>
         </div>
       ) : category === "scheduled" || category === "next" ? (
-        <label className="row">
+        <div className="row">
           Дата задачи
-          <input
-            autoComplete="off"
-            type="date"
-            required
-            value={due}
-            onChange={(e) => schedule(e.target.value)}
-          />
-        </label>
+          <DateTime label="Дата задачи" value={due} change={schedule} />
+        </div>
       ) : (
         <small>
           {category === "important" ? (
@@ -457,24 +452,19 @@ export function TaskActions({
                 })}
               </div>
               <div className="taskDates">
-                <label>
+                <div>
                   Новая дата
-                  <input
-                    autoComplete="off"
-                    type="date"
-                    value={date}
-                    onChange={(e) => pick(e.target.value)}
-                  />
-                </label>
-                <label>
+                  <DateTime label="Новая дата" value={date} change={pick} />
+                </div>
+                <div>
                   Новое время
-                  <input
-                    autoComplete="off"
-                    type="time"
+                  <DateTime
+                    time
+                    label="Новое время"
                     value={time}
-                    onChange={(e) => setTime(e.target.value)}
+                    change={setTime}
                   />
-                </label>
+                </div>
               </div>
               <button
                 disabled={!date}

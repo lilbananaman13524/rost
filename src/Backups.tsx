@@ -6,6 +6,7 @@ import {
   nextCopy,
   confirmCopy,
   enableCopies,
+  defaultCopies,
   disableCopies,
   recoveryCode,
   restorePoint,
@@ -69,12 +70,21 @@ async function upload() {
   await confirmCopy(id, result.sent);
 }
 
-export function useBackups() {
+export function useBackups(ready: boolean) {
   const [status, setStatus] = useState({
     enabled: false,
     sent: 0,
     message: "",
   });
+  useEffect(() => {
+    if (__BACKUPS__ && ready)
+      defaultCopies().catch(() =>
+        setStatus((old) => ({
+          ...old,
+          message: "Не удалось включить автокопии",
+        })),
+      );
+  }, [ready]);
   useEffect(() => {
     if (!__BACKUPS__) return;
     let timer: ReturnType<typeof setTimeout>;
@@ -201,6 +211,32 @@ export function Backups({
   return (
     <section className="backups">
       {!setup && <h2>Облачные копии</h2>}
+      {!setup && (
+        <>
+          <label className="row">
+            Автокопии
+            <input
+              className="backupSwitch"
+              type="checkbox"
+              role="switch"
+              checked={status.enabled}
+              disabled={busy}
+              onChange={() =>
+                run(async () => {
+                  if (status.enabled) {
+                    await disableCopies();
+                    show("");
+                  } else show(await enableCopies());
+                })
+              }
+            />
+          </label>
+          <small>
+            Хранятся три последние версии. При повторном включении код
+            изменится.
+          </small>
+        </>
+      )}
       {status.enabled ? (
         <>
           <p>
@@ -234,23 +270,6 @@ export function Backups({
               Показать код восстановления
             </button>
           )}
-          <button
-            disabled={busy}
-            onClick={() =>
-              run(async () => {
-                if (
-                  confirm(
-                    "Отключить отправку? Сохрани код для доступа к прежним копиям. При новом включении код изменится.",
-                  )
-                ) {
-                  await disableCopies();
-                  show("");
-                }
-              })
-            }
-          >
-            Отключить автокопии
-          </button>
         </>
       ) : (
         <>
@@ -258,14 +277,9 @@ export function Backups({
             <>
               <p>
                 При подключении к сети «Рост» отправит зашифрованный прогресс в
-                Cloudflare. Хранятся три последние версии без черновиков.
+                хранилище резервных копий без черновиков.
               </p>
-              <button
-                disabled={busy}
-                onClick={() => run(async () => show(await enableCopies()))}
-              >
-                Включить автокопии
-              </button>
+              <p role="status">{status.message}</p>
             </>
           )}
           <details>

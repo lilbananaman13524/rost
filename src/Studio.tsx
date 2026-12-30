@@ -110,6 +110,7 @@ function AvatarCollection({
   );
 }
 function featureFocus(k: Category): Focus {
+  if (k === "shoes") return "shoes";
   if (k === "body") return "full";
   if (k === "hair" || k === "dye") return "hair";
   if (k === "eyes" || k === "iris" || k === "brows") return "eyes";
@@ -526,7 +527,11 @@ export default function Studio({
                             ) : (
                               <img
                                 decoding="async"
-                                src={thumbnail(o.id, female)}
+                                src={
+                                  menu === "shoes"
+                                    ? "/avatars/thumb/" + o.id + ".webp"
+                                    : thumbnail(o.id, female)
+                                }
                                 alt=""
                               />
                             )}

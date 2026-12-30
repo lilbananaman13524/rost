@@ -14,8 +14,19 @@ import {
 } from "../src/room/placement";
 import { rewardModels, rewardZone, type ItemKey } from "../src/room/items";
 
+test("New rooms leave space for personal objects", () => {
+  const state = fresh();
+  assert.deepEqual(Object.keys(placements(state)).sort(), [
+    "desk.deskLamp",
+    "desk.mouse",
+    "rear.books",
+    "rear.clock",
+  ]);
+  assert.ok(schema.safeParse(state).success);
+});
 test("Every initial arrangement fits the mounts with and without achievements", () => {
   const s = fresh();
+  delete s.roomKit;
   for (const layout of [0, 1, 2]) {
     s.look[10] = layout;
     for (const rank of [-1, 0, 1, 2, 3]) {
@@ -39,6 +50,7 @@ test("Every initial arrangement fits the mounts with and without achievements", 
 });
 test("Surface bounds, overlaps, unsupported walls and rotated footprints are rejected", () => {
   const s = fresh();
+  delete s.roomKit;
   const all = placements(s);
   assert.equal(fits(s, "desk.mug", all["desk.succulent"]!), false);
   assert.equal(

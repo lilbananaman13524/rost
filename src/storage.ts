@@ -283,20 +283,28 @@ async function wrapCode(key: CryptoKey, code: string) {
 }
 
 export function enableCopies() {
+  return transaction(startCopies);
+}
+export function defaultCopies() {
   return transaction(async (key) => {
-    if (await queue()) throw Error("Already enabled");
-    const code = random(32);
-    await table.put(
-      {
-        wrapped: await wrapCode(key, code),
-        head: "",
-        sent: 0,
-        pending: true,
-      },
-      "outbox",
-    );
-    return code;
+    if (!(await queue()) && !(await table.get("copiesDisabled")))
+      await startCopies(key);
   });
+}
+async function startCopies(key: CryptoKey) {
+  if (await queue()) throw Error("Already enabled");
+  const code = random(32);
+  await table.put(
+    {
+      wrapped: await wrapCode(key, code),
+      head: "",
+      sent: 0,
+      pending: true,
+    },
+    "outbox",
+  );
+  await table.delete("copiesDisabled");
+  return code;
 }
 
 export function recoveryCode(): Promise<string> {
@@ -308,7 +316,10 @@ export function recoveryCode(): Promise<string> {
 }
 
 export function disableCopies() {
-  return transaction(() => table.delete("outbox"));
+  return transaction(async () => {
+    await table.put(true, "copiesDisabled");
+    await table.delete("outbox");
+  });
 }
 
 // Keep the exact snapshot until its server acknowledgement survives a restart.

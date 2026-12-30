@@ -12,6 +12,10 @@ function palette(s: string): Option[] {
 }
 import { builds } from "./builds";
 export const library = {
+  shoes: {
+    title: "Обувь",
+    items: variants("shoe", "Кроссовки|Кеды|Лоферы|Ботинки|Туфли|Берцы"),
+  },
   body: { title: "Телосложение", items: variants("body", builds.join("|")) },
   face: {
     title: "Форма лица",

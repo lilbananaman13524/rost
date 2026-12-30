@@ -10,7 +10,7 @@
     "ai:bench": "tsx tools/ai/benchmark.ts",
     "ai:semantic": "tsx tools/ai/semantic.ts",
     "ai:model": "tsx tools/ai/download.ts",
-    "preview": "vite preview --host 127.0.0.1",
+    "preview": "vite preview --mode pages --host 127.0.0.1",
     "test:room": "node tests/room-browser.mjs",
     "test:decor": "node tests/decor-browser.mjs",
     "test:interface": "node tests/interface.mjs",

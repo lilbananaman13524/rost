@@ -1,3 +1,4 @@
+import { DateTime } from "./DateTime";
 import { distributeWeights } from "./xp";
 import { Check, ChevronDown } from "lucide-react";
 import { useContext, useId, useRef, useEffect, useState } from "react";
@@ -27,7 +28,8 @@ import {
   type Proposal,
   type Plan,
 } from "./model";
-import { assistant, generate, templates } from "./assistant";
+import { skills } from "./model";
+import { assistant } from "./assistant";
 import { draft } from "./storage";
 import { split, consistency, amount, closedStageIssue } from "./domain";
 export const days = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
@@ -192,6 +194,18 @@ export function Field({
   type?: string;
   list?: string[];
 }) {
+  if (type === "date")
+    return (
+      <div>
+        {label}
+        <DateTime
+          label={label}
+          value={String(value)}
+          change={change}
+          optional={label !== "Дата" && label !== "Начало"}
+        />
+      </div>
+    );
   if (list?.length)
     return (
       <Picker
@@ -381,15 +395,15 @@ function Editor({
                 type="date"
                 change={(date) => patch({ date })}
               />
-              <label>
+              <div>
                 Время
-                <input
-                  autoComplete="off"
-                  type="time"
+                <DateTime
+                  time
+                  label="Время"
                   value={r.time ?? ""}
-                  onChange={(e) => patch({ time: e.target.value || undefined })}
+                  change={(time) => patch({ time: time || undefined })}
                 />
-              </label>
+              </div>
             </div>
           )}
           {repeatable && !unscheduled?.value && (
@@ -425,21 +439,38 @@ function Editor({
           )}
         </>
       )}
+      {!base && (
+        <section className="priority">
+          <h3>Матрица Эйзенхауэра</h3>
+          <div className="grid">
+            <label className="row">
+              Важно
+              <input
+                type="checkbox"
+                checked={!!r.important}
+                onChange={(e) => patch({ important: e.target.checked })}
+              />
+            </label>
+            <label className="row">
+              Срочно
+              <input
+                type="checkbox"
+                checked={!!r.urgent}
+                onChange={(e) => patch({ urgent: e.target.checked })}
+              />
+            </label>
+          </div>
+        </section>
+      )}
       <fieldset disabled={locked}>
-        <div className="grid">
-          <Field
-            label="Навык"
-            list={s.skills}
-            value={r.skill}
-            change={(skill) => patch({ skill })}
-          />
-          <Field
-            label="Активность"
-            list={s.activities}
-            value={r.activity}
-            change={(activity) => patch({ activity })}
-          />
-        </div>
+        <Choice
+          label="Навык"
+          list={skills.includes(r.skill) ? skills : [...skills, r.skill]}
+          value={
+            skills.includes(r.skill) ? skills.indexOf(r.skill) : skills.length
+          }
+          change={(i) => patch({ skill: skills[i] ?? r.skill })}
+        />
         {!base && (
           <>
             {plan && <Schedule r={r} patch={patch} />}
@@ -777,7 +808,7 @@ export function QuestForm({
           отмеченные шаги и индивидуальные переносы сохранятся.
         </p>
       )}
-      {category === "important" && (
+      {category === "important" && r.important && (
         <p>Задача получит звезду и появится в списке «Важные».</p>
       )}
       {category === "done" && (
@@ -840,7 +871,7 @@ export function QuestForm({
                   title: "Введи название задачи",
                   steps: "Заполни названия подзадач или убери пустые строки",
                   skill: "Заполни навык",
-                  activity: "Укажи активность",
+
                   target: "Укажи целое количество от 1 до 100 000",
                   unit: "Укажи единицу измерения",
                   date: "Проверь дату",
@@ -931,7 +962,6 @@ export function Builder({
     [attempt, retry] = useState(0),
     [issue, warn] = useState(""),
     [ready, load] = useState(false),
-    [template, pick] = useState(0),
     [change, choose] = useState(0);
   useEffect(() => {
     let active = true;
@@ -939,7 +969,15 @@ export function Builder({
     draft(cache)
       .then((v) => {
         if (!active) return;
-        if (v) set(v);
+        if (v)
+          set({
+            ...v,
+            rules: v.rules.map((rule: Rule) => ({
+              ...rule,
+              activity: rule.activity?.trim() || "Дело",
+              skill: rule.skill?.trim() || skills[0],
+            })),
+          });
         load(true);
       })
       .catch(() => {
@@ -970,9 +1008,7 @@ export function Builder({
     wait("Готовлю план…");
     warn("");
     try {
-      const title =
-        p.title.trim() || (mode === 0 ? templates[template] : p.goal.trim());
-      const r = p.rules[0];
+      const title = p.title.trim() || p.goal.trim();
       const input = { ...p, title, goal: p.goal.trim() || title };
       if (
         !title ||
@@ -1005,41 +1041,20 @@ export function Builder({
           "Составляю задачи и рассчитываю XP. Это может занять до 2,5 минут.",
         );
       const result =
-        mode === 0
-          ? generate(
-              {
-                ...input,
-                type: [0, 1, 2][template],
-                rules: [
-                  {
-                    ...r,
-                    skill: ["Программирование", "Чтение", "Рисование"][
-                      template
-                    ],
-                    weights: [
-                      [0, 0, 80, 20, 0],
-                      [0, 0, 0, 100, 0],
-                      [0, 100, 0, 0, 0],
-                    ][template],
-                  },
-                ],
-              },
-              template,
+        (__AI_TEST__ && ai && mode === 1) ||
+        (__AI_TEST__ &&
+          features.includes("revise") &&
+          mode === 2 &&
+          change !== 2)
+          ? await makePlan(
+              input,
+              answers,
+              mode === 2 ? changes[change] : undefined,
+              mode === 2 ? undefined : operation.current,
             )
-          : (__AI_TEST__ && ai && mode === 1) ||
-              (__AI_TEST__ &&
-                features.includes("revise") &&
-                mode === 2 &&
-                change !== 2)
-            ? await makePlan(
-                input,
-                answers,
-                mode === 2 ? changes[change] : undefined,
-                mode === 2 ? undefined : operation.current,
-              )
-            : mode === 1 || mode === 3
-              ? await assistant.plan({ draft: input })
-              : await assistant.revise({ draft: p, change: changes[change] });
+          : mode === 1 || mode === 3
+            ? await assistant.plan({ draft: input })
+            : await assistant.revise({ draft: p, change: changes[change] });
       patch(result);
       const conflict = closedStageIssue(initial, result);
       if (conflict) return warn(conflict);
@@ -1098,16 +1113,6 @@ export function Builder({
     </>
   ) : (
     <fieldset disabled={Boolean(waiting)} style={{ display: "contents" }}>
-      <button
-        className="planTasks"
-        onClick={() =>
-          document
-            .getElementById("templates")
-            ?.scrollIntoView({ block: "center" })
-        }
-      >
-        Перейти к шаблонам
-      </button>
       <Field
         label="Название плана"
         value={p.title}
@@ -1171,14 +1176,7 @@ export function Builder({
           })
         }
       />
-      <article id="templates">
-        <Choice
-          label="Готовый шаблон"
-          list={templates}
-          value={template}
-          change={pick}
-        />
-        <button onClick={() => build(0)}>Применить шаблон</button>{" "}
+      <article>
         <p>
           {ai
             ? "ИИ учтёт цель, опыт и расписание."
@@ -1254,6 +1252,9 @@ export function Builder({
               ...p.rules,
               {
                 ...p.rules[0],
+                noXP: true,
+                urgent: false,
+                important: false,
                 stage:
                   p.rules.find(
                     (r) => !initial?.finished.includes(r.stage.trim()),

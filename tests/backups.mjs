@@ -78,7 +78,8 @@ try {
   await click(first, "Выбрать комнату");
   await click(first, "Войти в мир");
   await click(first, "Профиль");
-  await click(first, "Включить автокопии");
+  await click(first, "Показать код восстановления");
+  assert.ok(await first.getByRole("switch", { name: "Автокопии" }).isChecked());
   const code = await first.locator(".backups input[readonly]").inputValue();
   assert.equal(code.length, 43);
   const idle = first.locator(".backups [role=status]:empty");
@@ -148,6 +149,15 @@ try {
   await click(second, "Планы");
   await second.getByText("Изучить Python", { exact: true }).first().waitFor();
   assert.ok(!JSON.stringify(uploads).includes("Прогулка без сети"));
+  await click(second, "Профиль");
+  const toggle = second.getByRole("switch", { name: "Автокопии" });
+  await toggle.click();
+  await second.getByText("Восстановить из облака").waitFor();
+  await second.reload();
+  await click(second, "Профиль");
+  assert.ok(!(await toggle.isChecked()));
+  await toggle.click();
+  await second.locator(".backups input[readonly]").waitFor();
   assert.deepEqual(errors, []);
   console.log(
     "Offline restart, lost acknowledgement, history, conflict and recovery OK",

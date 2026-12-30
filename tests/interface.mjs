@@ -33,6 +33,7 @@ const shot = async (name, width = 320) => {
 };
 try {
   await page.goto("http://127.0.0.1:4197/");
+  await page.locator(".install button").waitFor();
   await page.locator("canvas").nth(1).waitFor();
   await page.waitForTimeout(550);
   for (const w of [320, 390, 1280]) await shot("choice", w);
@@ -45,6 +46,7 @@ try {
   await shot("rooms");
   await click("Войти в мир");
   await page.locator(".roomView canvas").waitFor();
+  await page.locator(".install button").waitFor();
   for (const [i, t] of [
     "Мир",
     "Задачи",
@@ -78,25 +80,31 @@ try {
   });
   await click("+ Создать план");
   await click("Попробовать снова");
-  await click("Перейти к шаблонам");
+  assert.equal(await page.getByText("Применить шаблон").count(), 0);
   await shot("plan");
-  await click("Применить шаблон");
+  await page.getByLabel("Название плана").fill("Основы Python");
+  await click("Составить по правилам");
   await shot("preview");
   await click("Утвердить план");
   await shot("saved");
   await click("Задачи плана");
   await page.locator(".taskRow").first().waitFor();
   await shot("list");
-  await page.locator(".taskRow")
+  await page
+    .locator(".taskRow")
     .filter({ hasText: "Написать программу с вводом и условием" })
-    .locator(".check").click();
+    .locator(".check")
+    .click();
   await shot("reward");
   const bottom = await page
     .locator(".xpNotice")
     .evaluate((el) => el.getBoundingClientRect().bottom);
   assert.ok(bottom < (await page.locator("nav").boundingBox()).y);
   await page.locator(".board").waitFor();
-  assert.match(await page.locator(".xpNotice").innerText(),/Дисциплина \+5 XP/);
+  assert.match(
+    await page.locator(".xpNotice").innerText(),
+    /Дисциплина \+5 XP/,
+  );
   await page.getByLabel("Скрыть сообщение").click();
   await click("Планы");
   page.once("dialog", (dialog) => dialog.accept());
@@ -107,7 +115,10 @@ try {
   await click("Новая задача");
   const stage = page.getByLabel("Этап", { exact: true }).last();
   assert.equal(await stage.inputValue(), "Структуры данных");
-  await page.getByLabel("Название задачи", { exact: true }).last().fill("Extra practice");
+  await page
+    .getByLabel("Название задачи", { exact: true })
+    .last()
+    .fill("Extra practice");
   await stage.fill("Синтаксис");
   const warning = page.waitForEvent("dialog");
   const preview = click("Предпросмотр");

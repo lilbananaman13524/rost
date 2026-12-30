@@ -16,6 +16,26 @@ import {
 import { validate } from "../src/storage";
 import { groupTasks, sortTasks } from "../src/Tasks";
 
+test("All four priorities survive profile validation", () => {
+  const state = fresh();
+  for (const important of [true, false])
+    for (const urgent of [true, false])
+      scheduleTask(
+        state,
+        { ...task(), title: "Priority", urgent, important, noXP: true },
+        true,
+        important,
+      );
+  assert.deepEqual(
+    schema.parse(state).quests.map((q) => [q.important, q.urgent]),
+    [
+      [true, true],
+      [true, false],
+      [false, true],
+      [false, false],
+    ],
+  );
+});
 function example() {
   return {
     ...task(),
