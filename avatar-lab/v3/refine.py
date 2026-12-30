@@ -1,0 +1,50 @@
+from pathlib import Path
+p=Path(__file__).parent
+s=(p/'draft.py').read_text('utf8')
+def change(a,b):
+ global s
+ assert a in s,a
+ s=s.replace(a,b)
+change('length=11 if path[0][1]<-.09 else 8','length=16 if path[0][1]<-.09 else 13 if axis==(0,0,1) else 8')
+change('angles2=angles(12 if length==11 else 9)','angles2=angles(10 if length>8 else 9)')
+change("144 if o.data.vertices[0].co.y>-.09 else 268","138 if len(o.data.vertices)<120 else 330")
+change('s*.058,y-.035,2.221+.008*i,.064,.043','s*.067,y-.035,2.220+.008*i,.064,.047')
+change('(.017 if s==1 else -.009)','(.021 if s==1 else -.002)')
+change('(.013 if s<0 else .008+.004','(.017 if s<0 else .010+.005')
+change('(.016 if sign>0 else .014)','(.016 if sign>0 else .011)')
+change('(.004 if sign>0 else .0018)','(.003 if sign>0 else .0006)')
+change('.010*(v/.044)**2','.008*(v/.044)**2')
+change('.5+x/.48 if y<0 else .015','.5+x/.48 if y<0 else .5+copysign(.46,x)')
+change('if y<0 else .5+copysign(.46,x)','if y<0 else .5+copysign(.46,x)')
+change("if key in ['head','eyes']:","if key in ['head','eyes'] or name=='Eyelid':")
+change("if key=='head':uv","if key=='head' or name=='Eyelid':uv")
+change("if name=='Visage':key='head'","if name=='Visage':key='head'\n elif name=='Eyelid':key='lids'")
+change("'head':complexion,","'lids':complexion,'head':complexion,")
+change("'ears','eyes','lips','locks'","'ears','eyes','lips','locks','lids'")
+change("['head','face','eyes','lips']","['head','face','eyes','lips','lids']")
+change("('face','eyes') and","('face','eyes','lids') and")
+change("v.co.y-=.009*a","v.co.y-=(.008 if z>mid else .003)*a")
+change("c=rgb('E59974')[:3];c=(c[0]*(1-.24*f),c[1]*(1-.48*f),c[2]*(1-.39*f))","c=(1,1-.08*f,1-.1*f)")
+change("('face','lips','head')","('face','lips','head','lids')")
+change("brush('933B32',.56","brush('933B32',.70")
+change("brush('FFE2B5',","brush('9C4336',.55*dab(.021,1.767,.011,.003)+.33*dab(.075,1.73,.007,.006))\nbrush('FFE2B5',")
+change("brush('FFB779',.29","brush('FFB779',.21")
+change("brush('673737'","brush('553333'")
+change("brush('996150'","brush('956653'")
+change("(.79,.78,.85)","(.71,.71,.83)")
+change("x/.033,(y-.003)/.035","x/.032,(y-.006)/.036")
+change('(.55-r)*14','(.58-r)*14')
+change("eyeMat=tex('02 Amber',.16)","eyeMat=tex('02 Amber',.18)\neyeMat.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.21")
+change("(.127*sin(a),-.131*cos(a)","(.124*sin(a),-.121*cos(a)")
+change("'Rand':20","'Neck binding':24,'Rand':20")
+change("a=ease((z-1.063)/.143);h=ease((.854-z)/.079)","a=ease((z-1.063)/.143);h=ease((.854-z)/.079);cl=ease((z-1.365)/.11)*ease((.285-abs(x))/.1)")
+change("weights={'Arm'+side:a,","weights={'Arm'+side:a-cl,'Clavicle'+side:cl,")
+change("bone('Spine',(0,0,.93),(0,0,1.492)","bone('Spine',(0,0,.93),(0,0,1.18)")
+change("for o in parts:\n if o['slot']=='shades':o.hide_set(True)","""for o in parts:
+ if o['slot']=='shades':o.hide_set(True)
+for area in b.context.screen.areas:
+ if area.type=='VIEW_3D':
+  space=area.spaces.active;space.overlay.show_overlays=False;space.region_3d.view_perspective='CAMERA'
+  space.shading.type='MATERIAL'""")
+(p/'sculpt.py').write_text(s,'utf8')
+exec(compile(s,'sculpt.py','exec'))

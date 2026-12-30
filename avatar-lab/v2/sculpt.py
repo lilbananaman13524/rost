@@ -1,0 +1,620 @@
+"""Rost • Mika. Standalone Blender 5.3 authoring script. Units: metres."""
+import bpy as b, bmesh, sys, random
+from math import *
+from mathutils import Vector as V
+from pathlib import Path
+out=Path(__file__).resolve().parent
+b.ops.wm.read_factory_settings(use_empty=True)
+S=b.context.scene
+S.render.engine='CYCLES'
+S.cycles.samples=6
+S.cycles.use_denoising=True
+S.cycles.max_bounces=4
+S.render.resolution_percentage=100
+S.view_settings.view_transform='AgX'
+S.view_settings.look='AgX - Medium High Contrast'
+S.world=b.data.worlds.new('Studio')
+S.world.color=(.29,.34,.45)
+S.world.use_nodes=True
+nodes=S.world.node_tree.nodes
+bg=nodes.get('Background')
+ray=nodes.new('ShaderNodeLightPath');mix=nodes.new('ShaderNodeMixRGB')
+mix.inputs[1].default_value=(.29,.34,.45,1);mix.inputs[2].default_value=(.40,.49,.61,1)
+S.world.node_tree.links.new(ray.outputs[0],mix.inputs[0]);S.world.node_tree.links.new(mix.outputs[0],bg.inputs[0])
+def rgb(h):return tuple(((int(h[i:i+2],16)/255+.055)/1.055)**2.4 for i in (0,2,4))+(1,)
+def mat(name,h,r=.59,metal=0,sss=0):
+ m=b.data.materials.new(name);m.use_nodes=True
+ p=m.node_tree.nodes.get('Principled BSDF')
+ p.inputs['Base Color'].default_value=rgb(h);m.diffuse_color=rgb(h)
+ p.inputs['Roughness'].default_value=r;p.inputs['Metallic'].default_value=metal
+ if sss:
+  p.inputs['Subsurface Weight'].default_value=sss;p.inputs['Subsurface Scale'].default_value=.009
+ return m
+skin=mat('Skin','D8895D',.54,0,.085)
+rose=mat('Coral','C1654B',.58,0,.06)
+lip=mat('Vermilion','B95C4B',.47)
+shadow=mat('Dimple','783A33')
+mouth=mat('Lip line','48202A')
+brow=mat('Espresso','2D1D23')
+ink=mat('Eyeliner','18131B')
+white=mat('Sclera','FFF5E7',.3)
+iris=mat('Umber','77422A',.28)
+honey=mat('Ochre','B87136',.35)
+pearl=mat('Glint','FFFFFF',.18)
+hair=mat('Cacao','241C25',.5)
+strand=mat('Chestnut','30232B',.49)
+gloss=mat('Silk','403039',.42)
+black=mat('Onyx','171720',.27)
+lens=mat('Bottle glass','163334',.19,.24)
+silver=mat('Palladium','B4C3C7',.32,.82)
+gold=mat('Brass','EDAF56',.3,.65)
+orange=mat('Tangerine','FD652F',.48)
+tee=mat('Jersey','21232B',.78)
+rib=mat('Rib','32323B',.72)
+ivory=mat('Ecru','F4EAD6',.48)
+trim=mat('Piping','C6BDAE',.59)
+stitch=mat('Thread','FFFAEB',.64)
+denim=mat('Washed denim','50596B',.82)
+seam=mat('Felled seam','394253',.75)
+rubber=mat('Gum','B48963',.72)
+suede=mat('Suede','C6B6A1',.84)
+parts=[];slot='face'
+def obj(name,verts,faces,m,closed=True,sub=0):
+ d=b.data.meshes.new(name);d.from_pydata(verts,[],faces);d.update()
+ if closed:
+  bm=bmesh.new();bm.from_mesh(d);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(d);bm.free()
+ o=b.data.objects.new(name,d);S.collection.objects.link(o);d.materials.append(m)
+ for p in d.polygons:p.use_smooth=True
+ o['slot']=slot;parts.append(o)
+ if sub:
+  mod=o.modifiers.new('Silhouette','SUBSURF');mod.levels=mod.render_levels=sub
+  b.context.view_layer.objects.active=o;b.ops.object.modifier_apply(modifier=mod.name)
+ return o
+def grid(name,rows,m,wrap=True,cap=True,sub=0,flip=False):
+ n=len(rows[0]);l=len(rows)
+ fs=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(l-1) for j in range(n if wrap else n-1)]
+ if cap:fs+=[tuple(reversed(range(n))),tuple(range((l-1)*n,l*n))]
+ if flip:fs=[f[::-1] for f in fs]
+ return obj(name,sum(rows,[]),fs,m,cap,sub)
+def seq(n):return [i/n for i in range(n+1)]
+def angles(n):return [i*tau/n for i in range(n)]
+def g(t):return exp(-t*t)
+def clamp(t):return max(0,min(1,t))
+def ease(t):t=clamp(t);return t*t*(3-2*t)
+def sp(t,p):return copysign(abs(t)**p,t)
+def spline(points,t):
+ f=clamp(t)*(len(points)-1);i=min(int(f),len(points)-2);u=f-i
+ a,c,d,e=[points[min(max(j,0),len(points)-1)] for j in [i-1,i,i+1,i+2]]
+ return tuple(y+.5*u*((z-x)+u*((2*x-5*y+4*z-w)+u*(3*(y-z)+w-x))) for x,y,z,w in zip(a,c,d,e))
+def sample(path,n):return [spline(path,t) for t in seq(n)]
+def tube(name,pts,m,ratio=1,axis=(0,-1,0),n=10,res=0,groove=0):
+ if res:pts=sample(pts,res)
+ rows=[];path=[V(p[:3]) for p in pts];guide=V(axis)
+ for i,(p,data) in enumerate(zip(path,pts)):
+  a=(path[min(i+1,len(path)-1)]-path[max(0,i-1)]).normalized()
+  u=a.cross(guide)
+  if u.length<.0001:u=a.orthogonal()
+  u.normalize();v=u.cross(a);guide=v
+  r=max(.00008,data[3]);q=data[4] if len(data)>4 else r*ratio
+  rows.append([p+(u*(r*cos(t))+v*(q*sin(t)))*(1+groove*(cos(t*6+.8*i/len(path))+.38*cos(t*11))) for t in angles(n)])
+ return grid(name,rows,m)
+def oval(name,c,size,m,tilt=0,n=20,pow=1):
+ x,y,z=c;w,d,h=size
+ rows=[]
+ for t in seq(n//2):
+  a=(t-.5)*3.11;l=cos(a)**pow;k=h*sp(sin(a),pow)
+  rows.append([(x+w*l*sp(sin(u),pow)*cos(tilt)-k*sin(tilt),y-d*l*sp(cos(u),pow),z+w*l*sp(sin(u),pow)*sin(tilt)+k*cos(tilt)) for u in angles(n)])
+ return grid(name,rows,m)
+def form(name,path,m,p=.9,n=32,steps=24,deform=None):
+ rows=[]
+ for z,w,d,x,y in sample(path,steps):
+  row=[]
+  for a in angles(n):
+   dx=w*sp(sin(a),p);dy=-d*sp(cos(a),p)
+   row.append(deform(x,y,z,dx,dy,a) if deform else (x+dx,y+dy,z))
+  rows.append(row)
+ return grid(name,rows,m)
+def paint(o,fn):
+ d=o.data;col=d.color_attributes.new(name='Tint',type='FLOAT_COLOR',domain='POINT')
+ for v in d.vertices:col.data[v.index].color=tuple(a*b for a,b in zip((*fn(*v.co),1),d.materials[0].diffuse_color))
+ m=d.materials[0].copy();d.materials[0]=m
+ nodes=m.node_tree.nodes;vc=nodes.new('ShaderNodeVertexColor');vc.layer_name='Tint'
+ mul=nodes.new('ShaderNodeMixRGB');mul.blend_type='MULTIPLY';mul.inputs[0].default_value=1;mul.inputs[1].default_value=m.diffuse_color
+ m.node_tree.links.new(vc.outputs[0],mul.inputs[2]);m.node_tree.links.new(vc.outputs[0],nodes.get('Principled BSDF').inputs['Base Color']);nodes.remove(mul)
+# Transverse skull sections. Flattened facial plane, displaced brow, orbits and alae.
+sections=[(1.605,.005,.009,-.092),(1.613,.05,.067,-.079),(1.632,.095,.114,-.056),(1.666,.145,.154,-.026),(1.709,.184,.181,-.004),(1.767,.208,.201,.006),(1.821,.22,.21,.01),(1.875,.222,.21,.014),(1.946,.223,.213,.015),(2.02,.216,.204,.016),(2.094,.181,.177,.019),(2.14,.122,.128,.018),(2.17,.052,.059,.02),(2.176,.004,.005,.02)]
+def section(z):
+ for i in range(len(sections)-1):
+  a,*p=sections[i];c,*q=sections[i+1]
+  if z<=c+.00001:
+   l,*u=sections[max(0,i-1)];h,*v=sections[min(len(sections)-1,i+2)]
+   t=(z-a)/(c-a)
+   return [x+(y-x)*ease(t)+(c-a)*t*(1-t)*((1-t)*(y-e)/(c-l)-t*(f-x)/(h-a)) for x,y,e,f in zip(p,q,u,v)]
+def relief(x,z):
+ x=abs(x)
+ def h(u,v,w,d):return g((x-u)/w)*g((z-v)/d)
+ return (.009*h(.087,1.869,.071,.04)-.011*h(.095,1.925,.087,.026)
+ -.015*h(.123,1.808,.061,.041)-.011*h(0,1.708,.094,.035)
+ -.013*h(0,1.646,.063,.029)+.003*h(0,1.682,.045,.009)
+ -.023*h(0,1.827,.026,.072)-.037*h(0,1.778,.031,.026)
+ -.019*h(.027,1.773,.015,.013)+.005*h(.018,1.765,.009,.006)
+ -.004*h(.009,1.742,.006,.014)+.005*h(.068,1.721,.012,.012))
+def face(x,z):
+ w,d,y=section(z);f=max(0,1-abs(x/w)**2.28)**(1/2.28)
+ return y-d*f+relief(x,z)*ease(f*2)
+def skull(a,z):
+ w,d,y=section(z);x=w*sp(sin(a),2/2.28)
+ return x,face(x,z) if cos(a)>0 else y-d*sp(cos(a),2/2.28),z
+head=grid('Visage',[[skull(a,z) for a in angles(192)] for z in [1.605+.571*t for t in seq(164)]],skin)
+def flush(x,y,z):
+ r=g((abs(x)-.122)/.058)*g((z-1.796)/.036)*ease(-y*10)+.67*g((z-1.78)/.022)*g(x/.045)*ease(-y*10)
+ e=g((abs(x)-.09)/.062)*g((z-1.858)/.044)*ease(-y*10)
+ return 1-.2*e,1-.36*r-.34*e,1-.26*r-.24*e
+paint(head,flush)
+def trace(name,pts,m,depth=.001,ratio=.85):
+ tube(name,[(x,face(x,z)-depth,z,r) for x,z,r in pts],m,ratio)
+for s in [-1,1]:
+ # auricle with helix, concha and antihelix
+ rows=[]
+ for t in seq(24):
+  r=.01+.99*t;row=[]
+  for a in angles(48):
+   x=.228+.044*r*cos(a)*(1+.17*sin(a))+.013*r*sin(a)
+   z=1.808+.071*r*sin(a)
+   y=-.006-.021*sqrt(1-r*r)-.014*g((r-.78)/.16)+.014*g(r/.48)+.22*(x-.228)
+   row.append((s*x,y,z))
+  rows.append(row)
+ ear=grid('Helix',rows,skin,True,False,flip=s==1)
+ paint(ear,lambda x,y,z:(1,.58+min(.42,abs(x-s*.228)*10),.58+min(.42,abs(x-s*.228)*10)))
+ grid('Lobe',[rows[-1]]+[[(x*(1-t*t)+s*.222*t*t,y+.033*sin(t*pi/2),z*(1-t)+1.807*t) for x,y,z in rows[-1]] for t in seq(14)[1:]],skin,True,False,flip=s==1)
+ tube('Antihelix',[(s*x,y,z,r) for x,y,z,r in [(.219,-.026,1.803,.003),(.235,-.024,1.784,.006),(.246,-.023,1.818,.005),(.236,-.026,1.842,.002)]],rose,res=20)
+ oval('Tragus',(s*.217,-.027,1.8),(.01,.009,.015),skin)
+ trace('Naris',[(s*x,z,r) for x,z,r in sample([(.011,1.765,.0003),(.019,1.766,.002),(.026,1.768,.0016),(.031,1.766,.0002)],14)],shadow)
+ # curved almond eyes with fitted, rolling eyelids
+ def eyepoint(u,v,offset=0):
+  x=s*(.088+u);z=1.859+v+.063*u
+  y=face(x,z)-.003-.016*(1-(u/.061)**2)+.010*(v/.044)**2-offset
+  return x,y,z
+ def disc(name,w,h,dx,dz,bias,m,almond=False):
+  rows=[]
+  for t in seq(12):
+   r=.002+.998*t;row=[]
+   for a in angles(64):
+    u=w*r*cos(a);v=h*r*sin(a)
+    if almond:v*= (1 if v>0 else .78)*(1-.29*(u/w)**2)
+    row.append(eyepoint(u+dx,v+dz,bias))
+   rows.append(row)
+  o=grid(name,rows,m,True,False,flip=s==1)
+  return o
+ disc('White',.061,.043,0,0,0,white,True)
+ disc('Outer iris',.032,.035,-.004,.005,.0007,ink)
+ disc('Iris',.0285,.032,-.004,.005,.0013,iris)
+ disc('Lower iris',.023,.014,-.004,-.009,.0018,honey)
+ disc('Pupil',.018,.023,-.004,.007,.0023,ink)
+ disc('Key',.007,.007,-.004-s*.011,.017,.003,pearl)
+ disc('Fill',.0028,.0028,-.004+s*.012,-.005,.0032,pearl)
+ for sign in [1,-1]:
+  lid=[];edge=[];crease=[]
+  for t in seq(48):
+   a=pi*t;u=.061*cos(a);v=(.043 if sign>0 else -.043*.78)*sin(a)*(1-.29*cos(a)**2)
+   x,y,z=eyepoint(u,v)
+   f=sin(a)**.6
+   edge.append((x,y-.001,z,.0003+(.0045 if sign>0 else .0012)*f*(1+.35*cos(a))))
+   row=[]
+   for k in seq(10):
+    X=x+s*.011*cos(a)*k;Z=z+sign*(.019 if sign>0 else .017)*k*f
+    Y=face(X,Z)+(y-face(x,z))*(1-k)-(.004 if sign>0 else .0018)*sin(pi*k)*f+.0002*k
+    row.append((X,Y,Z))
+    if k==.8:crease.append((X,Y,Z,.00018+.00072*f))
+   lid.append(row)
+  grid('Eyelid',lid,skin,False,False,flip=sign*s<0)
+  tube('Lash',edge,brow if sign>0 else rose,.8)
+  if sign>0:tube('Fold',crease,rose)
+ browpath=sample([(.034,1.928,.002),(.044,1.932,.009),(.081,1.944,.0115),(.122,1.947,.009),(.154,1.937,.004),(.166,1.928,.0003)],32)
+ trace('Arch',[(s*x,z+s*.003,r) for x,z,r in browpath],brow,.004,.55)
+ for x,z,r in [(.115,1.795,.0017),(.133,1.801,.002),(.143,1.79,.0012),(.102,1.8,.0011)]:
+  oval('Beauty mark',(s*x,face(s*x,z),z), (r,r,r),shadow,n=10)
+# lip surfaces roll into the muzzle
+def smile(x):return 1.711+.011*(x/.067)**2+.002*sin(x*24)
+for s in [-1,1]:
+ rows=[]
+ for t in seq(56):
+  x=.066*(2*t-1);f=sin(pi*t)**.8;row=[]
+  for k in seq(12):
+   z=smile(x)+s*k*f*(.013 if s<0 else .008+.004*g((abs(x)-.017)/.012))
+   row.append((x,face(x,z)-f*(.005*(1-k)+.005*sin(k*pi))+.0006*k,z))
+  rows.append(row)
+ grid('Lip',rows,lip if s>0 else rose,False,False,flip=s==1)
+tube('Expression',[(x,face(x,smile(x))-.0057*sin(t*pi)**.8-.0005,smile(x),.0004+.0019*sin(t*pi)**.46) for t in seq(64) for x in [.067*(2*t-1)]],mouth)
+
+def studio():
+ for loc,p,size,col in [((-2.2,-3.1,3.8),245,2.7,(1,.87,.76)),((2.3,-1.7,2.25),92,2.4,(.79,.88,1)),((1.1,1.9,3.5),345,2,(1,.9,.79))]:
+  b.ops.object.light_add(type='AREA',location=loc);l=b.context.object
+  l.data.energy=p;l.data.shape='DISK';l.data.size=size;l.data.color=col
+  l.rotation_euler=(V((0,0,1.55))-l.location).to_track_quat('-Z','Y').to_euler()
+ b.ops.object.camera_add();S.camera=b.context.object
+ b.ops.mesh.primitive_plane_add(size=70,location=(0,0,-.002))
+ floor=mat('Stone','ACBACE');b.context.object.data.materials.append(floor)
+ tree=floor.node_tree;nodes=tree.nodes
+ geo=nodes.new('ShaderNodeNewGeometry');length=nodes.new('ShaderNodeVectorMath');length.operation='LENGTH'
+ fade=nodes.new('ShaderNodeMapRange');fade.inputs[1].default_value=.5;fade.inputs[2].default_value=3.0
+ fade.interpolation_type='SMOOTHERSTEP'
+ fill=nodes.new('ShaderNodeEmission');fill.inputs[0].default_value=(.40,.49,.61,1)
+ mix=nodes.new('ShaderNodeMixShader')
+ for src,dst in [(geo.outputs[0],length.inputs[0]),(length.outputs['Value'],fade.inputs[0]),(fade.outputs[0],mix.inputs[0]),(nodes.get('Principled BSDF').outputs[0],mix.inputs[1]),(fill.outputs[0],mix.inputs[2]),(mix.outputs[0],nodes.get('Material Output').inputs[0])]:tree.links.new(src,dst)
+def camera(a,z,size,w,h):
+ c=S.camera;c.data.type='ORTHO';c.data.ortho_scale=size
+ c.location=(5*sin(radians(a)),-5*cos(radians(a)),z+.20)
+ c.rotation_euler=(V((0,0,z))-c.location).to_track_quat('-Z','Y').to_euler()
+ S.render.resolution_x=w;S.render.resolution_y=h
+def render(name,a,z,size,w,h):
+ camera(a,z,size,w,h);S.render.filepath=str(out/(name+'.png'));b.ops.render.render(write_still=True)
+studio()
+if 'face' in sys.argv:
+ render('test',22,1.86,.64,570,570);render('side',80,1.86,.65,460,460);sys.exit()
+
+
+slot='hair'
+random.seed(31)
+def scalp(a,t):
+ end=1.86-.65*cos(a)-.20*cos(a)**2+.083*sin(5*a)
+ b=.014+(end-.014)*t
+ r=1+.016*sin(14*a-4*b)+.009*cos(27*a-5*b)
+ return .244*r*sin(b)*sin(a),.024-.246*r*sin(b)*cos(a),1.959+.274*cos(b)
+rows=[[scalp(a,t) for a in angles(128)] for t in seq(48)]
+rows.append([(x*.8,y*.8,z+.013) for x,y,z in rows[-1]])
+grid('Hairline',rows,hair)
+# C-shaped swept locks with fluted sections. Each has a narrow raised filament.
+def wave(path,axis,m=hair,fine=True):
+ pts=sample(path,36)
+ tube('Wave',pts,m,axis=axis,n=32,groove=.032)
+ if not fine:return
+ guide=V(axis);vs=[V(p[:3]) for p in pts];ridges=[[],[]]
+ for i,(p,data) in enumerate(zip(vs,pts)):
+  a=(vs[min(i+1,36)]-vs[max(i-1,0)]).normalized()
+  u=a.cross(guide).normalized();v=u.cross(a);guide=v
+  for j,ang in enumerate([1.13,2.035]):
+   ang-=.14*i/36
+   q=p+(u*(data[3]*cos(ang))+v*(data[4]*sin(ang)))*1.018
+   ridges[j].append((*q,.0001+min(data[3]*.074,.0025)*sin(i*pi/36)**.7))
+ for ridge in ridges:tube('Filament',ridge,strand if m==hair else gloss,n=6)
+for s in [-1,1]:
+ for i in range(8):
+  a=.99+i*.286;path=[]
+  for j,(r,z,w,d,bias) in enumerate([(.095,2.16,.017,.024,-.44),(.195,2.103,.064,.043,-.28),(.242,2.009,.065,.044,-.06),(.239,1.928,.051,.033,.071),(.21,1.855,.029,.022,.04),(.195,1.817,.001,.001,-.034)]):
+   f=ease((a-1.42)/.92)
+   if j>=3:z-=f*(j-2)*.034+.023*sin(i*3+s)*((j-2)/3)
+   if j==4:r-=f*.014;z+=f*.009
+   if j==5:r-=f*.058;z+=f*(.022+.018*sin(i*4+s))
+   path.append((s*r*sin(a+bias),.018-r*cos(a+bias),z+.009*sin(2*i+s),w,d))
+  wave(path,(s*sin(a),-cos(a),.1),strand if (i+s)%4==0 else hair,i%2==0)
+ # crown
+ for i in range(3):
+  y=.093-i*.087
+  wave([(s*.012,y,2.146,.018,.02),(s*.058,y-.035,2.221+.008*i,.064,.043),(s*.147,y-.027,2.187,.082,.05),(s*.224,y+.023,2.115,.064,.047),(s*.258,y+.035,2.031,.008,.009)],(0,0,1),hair)
+ # temple
+ wave([(s*.137,-.143,2.093,.031,.026),(s*.19,-.156,2.028,.051,.035),(s*.219,-.106,1.951,.038,.029),(s*.209,-.086,1.881,.019,.014),(s*.218,-.052,1.831,.001,.001)],(s,-.5,0))
+ # split fringe
+ def fringe(pts,m):
+  wave([(s*x,y,z+(.012 if s==1 else -.012)*sin(pi*i/(len(pts)-1)),w,d) for i,(x,y,z,w,d) in enumerate(pts)],(0,-1,.3),m)
+ fringe([(.003,-.095,2.136,.022,.021),(.067,-.168,2.187,.057,.058),(.159,-.164,2.173,.071,.066),(.233,-.141,2.103,.059,.055),(.26,-.091,2.013,.028,.021),(.298,-.049,2.022,.001,.001)],hair)
+ fringe([(.001,-.153,2.063,.028,.026),(.042,-.193,2.117,.056,.055),(.132,-.217,2.097,.064,.06),(.182,-.209,2.014,.055,.05),(.226,-.169,1.981,.027,.028),(.261,-.122,1.998,.001,.001)],strand)
+ fringe([(.03,-.163,2.139,.021,.022),(.065,-.231,2.088,.042,.044),(.082,-.247,2.015,.043,.032),(.134,-.235,1.971,.034,.028),(.175,-.213,1.973,.013,.012),(.194,-.181,1.992,.0003,.001)],hair)
+ if s<0:fringe([(.025,-.199,2.119,.01,.012),(.036,-.268,2.077,.018,.02),(.039,-.287,2.018,.017,.015),(.044,-.257,1.973,.013,.012),(.067,-.232,1.939,.008,.007),(.085,-.219,1.932,.001,.001)],strand)
+
+# oval rectangular acetate frames with saddle bridge
+slot='shades'
+for s in [-1,1]:
+ def lenspoint(a,r):
+  u=.091*sp(cos(a),.63);v=.054*sp(sin(a),.72)
+  x=.108+r*(u+.10*v);z=1.852+r*(v+.047*u)
+  return s*x,-.252+.88*x*x+.006*r*r,z
+ grid('Lens',[[lenspoint(a,.002+.998*t) for a in angles(64)] for t in seq(10)],lens,True,False,flip=s==1)
+ tube('Acetate',[(*lenspoint(t*tau,1),.0075+.002*sin(t*tau)) for t in seq(80)],black,n=12)
+ tube('Temple',[(s*x,y,z,r) for x,y,z,r in [(.191,-.213,1.883,.011),(.215,-.194,1.887,.009),(.228,-.127,1.888,.006),(.236,-.02,1.881,.005),(.228,.03,1.849,.005)]],black,axis=(1,0,0),res=22)
+ oval('Pin',(s*.202,-.218,1.885),(.004,.003,.003),gold,n=12)
+tube('Bridge',[(-.022,-.249,1.871,.006),(0,-.254,1.875,.006),(.022,-.249,1.871,.006)],black,res=14)
+def glasses(on):
+ for o in parts:
+  if o['slot']=='shades':o.hide_render=not on
+slot='skin'
+form('Neck',[(1.413,.138,.102,0,.013),(1.506,.112,.098,0,.012),(1.569,.077,.081,0,.017),(1.677,.079,.087,0,.024),(1.711,.096,.088,0,.023)],skin)
+if 'hair' in sys.argv:
+ render('look',-22,1.928,.82,560,560);glasses(False);render('plain',8,1.928,.82,560,560);render('rear',140,1.928,.82,500,500);sys.exit()
+
+
+slot='tee'
+def clothfold(x,y,z,dx,dy,a):
+ f=1+.016*sin(11*a+z*3)+.024*sin(29*z+4*cos(a))*g((z-.96)/.14)
+ return (x+dx*f,y+dy*f,z-.005*cos(3*a)*g((z-.87)/.06))
+form('Cotton',[(.833,.25,.159,0,.002),(.858,.249,.16,0,.002),(.904,.229,.152,0,0),(.949,.226,.138,0,0),(1.08,.199,.135,0,0),(1.29,.214,.15,0,0),(1.42,.235,.139,0,0),(1.477,.199,.117,0,0),(1.516,.109,.097,0,0)],tee,.89,64,42,clothfold)
+def rim(name,xyz,r,m,n=100):
+ tube(name,[(*xyz(t*tau),r) for t in seq(n)],m,axis=(0,0,1),n=8)
+rim('Neck binding',lambda a:(.127*sin(a),-.131*cos(a),1.504-.032*cos(a)),.015,rib)
+rim('Cover stitch',lambda a:(.135*sin(a),-.146*cos(a),1.497-.032*cos(a)),.0013,tee)
+# Pendulum chain
+def chain(t):return (.111*t,-.159+.051*t*t,1.37+.117*abs(t)**1.55)
+tube('Chain',[(*chain(2*t-1),.002) for t in seq(84)],silver)
+for i in range(-14,15):
+ oval('Link',chain(i/15),(.0027,.0025,.0029),silver,n=8)
+oval('Pendant',(0,-.163,1.356),(.015,.003,.018),gold,n=24,pow=.68)
+oval('Stamp',(0,-.166,1.356),(.006,.001,.008),tee,n=12,pow=.6)
+# Quilted vest, one continuous shell. A recessed channel compresses each baffle.
+slot='vest'
+def panel(q,t,off=0):
+ z=.881+.64*t
+ gap=.045+.028*g((t-.05)/.21)+.063*ease((t-.68)/.31)
+ a=copysign(gap/.246+(pi-gap/.246)*abs(q),q)
+ f=sin(pi*abs(q))
+ z+=.018*cos(a*2+.4)*sin(pi*t)+.019*cos(a)*ease((t-.7)/.3)-.047*g((abs(a)-1.5)/.65)*ease((t-.74)/.26)
+ pinch=sum(g((t-i/4)/.013) for i in range(5))
+ loft=(.019*abs(sin(t*pi*4))**.71-.006*pinch)*(.33+.67*ease(abs(q)/.072))
+ w=.254-.019*g((t-.44)/.28)+.006*g((t-.86)/.13)
+ d=.17-.009*g((t-.33)/.22)-.047*ease((t-.78)/.22)
+ # scye and shoulder roll
+ w-=.065*g((abs(a)-1.55)/.54)*g((t-.792)/.157)
+ w-=.06*ease((t-.911)/.089)
+ puff=loft+.0028*sin(31*a+t*7)*(.36+.64*pinch)+.002*cos(22*a-20*t)+off
+ puff-=.008*g((abs(q)-.006)/.007)
+ x=(w+puff)*sp(sin(a),.89)
+ y=-(d+puff)*sp(cos(a),.89)
+ return (x,y,z)
+qs=[-1+i/80 for i in range(80)]+[-.004,-.00001]
+qs=qs+[-q for q in reversed(qs)]
+for s in [-1,1]:
+ strip=[q for q in qs if q*s>0]
+ o=grid('Quilt',[[panel(q,t) for q in strip] for t in seq(128)],ivory,False,False)
+ mod=o.modifiers.new('Facing','SOLIDIFY');mod.thickness=.019;mod.offset=-1
+ b.context.view_layer.objects.active=o;b.ops.object.modifier_apply(modifier=mod.name)
+ for j in range(5):
+  tube('Welt',[(*panel(q,j/4,.001),.0035 if j in (0,4) else .0012) for q in strip],trim,n=8,axis=(0,0,1))
+ def placket(t,dx=0,dz=0):
+  x,y,z=panel(s*.00001,t)
+  return (x+s*dx,y-.005,z+dz)
+ tube('Placket',[(*placket(t),.010) for t in seq(128)],trim,.65)
+ tube('Zip tape',[(*placket(t,-.008),.006) for t in seq(128)],tee,.65)
+ for i in range(73):
+  x,y,z=placket((i+.5)/73,-.011)
+  oval('Tooth',(x,y-.003,z),(.004,.003,.0022),silver,n=8,pow=.56)
+ for u in [.016,.024]:
+  tube('Topstitch',[(*panel(s*u,t,.001),.0011) for t in seq(128)],trim,n=6)
+ def pocket(t,offset):
+  return panel(s*(.144+.106*t+offset),.081+.264*t,.010)
+ for k in [-.008,.008]:
+  tube('Pocket lip',[(*pocket(t,k),.007) for t in seq(48)],ivory)
+ tube('Pocket',[(*pocket(t,0),.0035) for t in seq(48)],seam)
+ x,y,z=pocket(.98,0)
+ oval('Pocket slide',(x,y-.002,z),(.009,.007,.012),silver,n=14,pow=.68)
+ tube('Pull tab',[(x,y-.005,z,.005),(x,y-.014,z-.016,.008),(x,y-.014,z-.038,.007)],orange,.44)
+ if s==1:
+  x,y,z=placket(.085,-.009)
+  oval('Slider',(x,y-.007,z),(.012,.008,.015),silver,n=16,pow=.6)
+  tube('Zip pull',[(x,y-.014,z,.006),(x+.002,y-.021,z-.019,.009),(x+.009,y-.024,z-.048,.007)],orange,.38)
+def collar(a,t):
+ r=.15+.024*sin(t*pi)+.014*t
+ return ((r+.023)*sin(a),-.93*r*cos(a)+.002,1.462+.144*t-.068*max(0,cos(a))**2-.009*cos(3*a)*t)
+for s in [-1,1]:
+ def neck(a,t):return collar(s*((.51+.39*t)+(pi-.51-.39*t)*a),t)
+ o=grid('Stand collar',[[neck(a,t) for a in seq(50)] for t in seq(18)],ivory,False,False,flip=s<0)
+ mod=o.modifiers.new('Batting','SOLIDIFY');mod.thickness=.022;mod.offset=-1
+ b.context.view_layer.objects.active=o;b.ops.object.modifier_apply(modifier=mod.name)
+ tube('Collar piping',[(*neck(a,1),.004) for a in seq(64)],trim,axis=(0,0,1))
+ tube('Grosgrain',[(*neck(0,t),.007) for t in seq(32)],ivory)
+ x,y,z=neck(.04,.79)
+ oval('Snap',(x,y-.004,z),(.009,.007,.009),silver)
+# woven chest insignia
+def badge(u,v):
+ x,y,z=panel(.10+.068*u,.616+.069*v,.003)
+ return (x,y,z)
+grid('Patch',[[badge(u,v) for u in seq(12)] for v in seq(8)],tee,False,False)
+for j in range(3):
+ tube('Rise',[(*badge(.25+.21*j,v),.0035) for v in [.22,.39+.15*j]],orange if j==2 else ivory)
+# Arms and turned sleeve hems
+for s in [-1,1]:
+ slot='skin'
+ def arm(z,w,d,x,y):return (z,w,d,x*s,y)
+ form('Arm',[arm(*p) for p in [(.802,.042,.043,.322,-.057),(.86,.042,.047,.317,-.05),(.977,.054,.06,.312,-.024),(1.091,.066,.065,.302,.001),(1.135,.059,.059,.296,.009),(1.236,.071,.074,.279,0),(1.33,.073,.076,.25,0)]],skin,1,32,34)
+ slot='tee'
+ def sleeve(x,y,z,dx,dy,a):
+  f=1+.032*sin(6*a+z*4)+.036*sin(z*56+sin(a)*2)*g((z-1.27)/.068)
+  return (x+dx*f,y+dy*f,z+s*dx*.19)
+ form('Sleeve',[arm(*p) for p in [(1.19,.079,.084,.289,0),(1.208,.085,.089,.286,0),(1.268,.091,.092,.271,0),(1.31,.089,.099,.265,0),(1.414,.09,.11,.235,0),(1.472,.068,.071,.212,0),(1.489,.021,.022,.209,0)]],tee,.95,40,36,sleeve)
+ rim('Sleeve hem',lambda a:sleeve(s*.288,0,1.197,.081*sin(a),-.086*cos(a),a),.004,rib)
+if 'vest' in sys.argv:
+ render('coat',18,1.248,.96,570,570);render('coat2',111,1.25,1.05,480,480);sys.exit()
+
+
+def weld(items,name,scale,relax,ratio):
+ b.ops.object.select_all(action='DESELECT')
+ for o in items:o.select_set(True);parts.remove(o)
+ o=items[0];b.context.view_layer.objects.active=o;b.ops.object.join()
+ o.name=name;o.data.remesh_voxel_size=scale;b.ops.object.voxel_remesh()
+ for p in o.data.polygons:p.use_smooth=True
+ for kind in ['SMOOTH','DECIMATE']:
+  md=o.modifiers.new(kind,kind)
+  if kind=='SMOOTH':md.factor=.79;md.iterations=relax
+  else:md.ratio=ratio
+  b.ops.object.modifier_apply(modifier=md.name)
+ parts.append(o)
+ return o
+slot='skin'
+for s in [-1,1]:
+ items=[o for o in parts if o.name.startswith('Arm') and o.data.vertices[0].co.x*s>0]
+ start=len(parts)
+ form('Palm',[(.72,.026,.046,.319*s,-.067),(.741,.036,.055,.322*s,-.065),(.772,.037,.056,.324*s,-.062),(.812,.04,.045,.321*s,-.056),(.851,.039,.043,.319*s,-.051)],skin,.84)
+ for i in range(4):
+  y=-.105+.027*i;z=.731+[.003,0,.002,.01][i];l=[.073,.081,.074,.057][i]
+  tube('Digit',[(s*x,y+(i-1.6)*f*.003,z-l*f,r) for x,f,r in [(.33,-.24,.017),(.335,.11,.015),(.332,.43,.014),(.324,.74,.013),(.315,.94,.011),(.312,1,.005)]],skin,axis=(1,0,0),n=14,res=20)
+  oval('Nail',(s*.327,y+(i-1.6)*.0026,z-l*.803),(.003,.008,.01),mat('Nail','E29B7A') if s==-1 and i==0 else b.data.materials['Nail'],-s*.44,n=12,pow=.8)
+ tube('Thumb',[(s*x,y,z,r) for x,y,z,r in [(.313,-.078,.79,.023),(.302,-.099,.768,.024),(.293,-.119,.747,.019),(.287,-.128,.72,.014),(.287,-.128,.711,.005)]],skin,axis=(1,0,0),res=24)
+ weld(items+[o for o in parts[start:] if not o.name.startswith('Nail')],'HandArm',.0029,5,.24)
+slot='jeans'
+legs=[form('Seat',[(.703,.133,.085,0,.008),(.741,.2,.13,0,.01),(.83,.224,.141,0,.01),(.904,.198,.126,0,0)],denim,.86)]
+def jeans(s,t,a):
+ z,w,d,x,y=spline([(.128,.118,.123,.157,-.005),(.173,.129,.129,.157,-.003),(.228,.125,.112,.152,0),(.332,.118,.111,.148,0),(.457,.116,.116,.135,-.012),(.537,.12,.114,.13,-.014),(.665,.127,.129,.122,0),(.785,.123,.132,.111,.004),(.877,.109,.117,.103,.005)],t)
+ u=cos(a);v=sin(a)
+ fold=(.008*sin(78*z+2*u+1.6*v+s)*g((z-.192)/.081)+.007*sin(64*z-3*v+s*.7)*g((z-.449)/.06)+.005*sin(46*z+5*v)*g((z-.695)/.063)+.003*cos(a*7-z*6))
+ return (s*(x+(w+fold)*sp(v,.88)),y-(d+fold)*sp(u,.88),z+.028*(u+.35*sin(3*a))*g((z-.122)/.078))
+for s in [-1,1]:
+ legs.append(grid('Wide leg',[[jeans(s,t,a) for a in angles(56)] for t in seq(84)],denim))
+pants=weld(legs,'Twill',.006,5,.28)
+paint(pants,lambda x,y,z:tuple(.71+.29*g((abs(x)-.137)/.091)*ease(-y*10)+.075*sin(65*z+24*x)*g((z-.197)/.1) for _ in range(3)))
+for s in [-1,1]:
+ for a in [1.525,1.58]:
+  tube('Felled seam',[(x+s*.001,y,z,.0017) for t in seq(72) for x,y,z in [jeans(s,t,a)]],seam,axis=(1,0,0))
+ for t in [.029,.053]:
+  rim('Cuff seam',lambda a:jeans(s,t,a),.0017,seam)
+ # sneakers
+slot='kicks'
+for s in [-1,1]:
+ def foot(x,y,z):
+  return (s*(.156+x*.991-y*.134),y*.991+x*.134,z)
+ def shoept(a,z,w,d,y):
+  x=sp(sin(a),.77);v=sp(cos(a),.77)
+  return foot(x*w*(1+.062*v-.067*g((v+.22)/.32)),y-d*v,z+.015*max(0,v)**6)
+ def last(name,path,m):
+  grid(name,[[shoept(a,*data) for a in angles(56)] for data in sample(path,len(path)*4)],m)
+ last('Outsole',[(.001,.095,.154,-.053),(.006,.108,.174,-.053),(.021,.11,.18,-.053),(.036,.109,.18,-.053)],rubber)
+ last('Midsole',[(.018,.108,.177,-.053),(.025,.114,.181,-.053),(.049,.115,.182,-.053),(.064,.112,.177,-.053),(.069,.107,.173,-.053)],stitch)
+ last('Upper',[(.056,.107,.174,-.053),(.073,.109,.174,-.053),(.101,.104,.164,-.05),(.121,.095,.137,-.033),(.151,.087,.104,-.005),(.183,.082,.084,.002)],ivory)
+ rim('Rand',lambda a:shoept(a,.043,.115,.182,-.053),.0018,trim)
+ grid('Toe cap',[[shoept(a,.066+.036*t,.112-.005*t,.178-.010*t,-.054+.001*t) for a in [1.13*(2*u-1) for u in seq(36)]] for t in seq(8)],suede,False,False,flip=s<0)
+ tube('Toe stitch',[(*shoept(1.11*(2*u-1),.096,.109,.171,-.054),.0013) for u in seq(42)],stitch)
+ for j in range(4):
+  y=-.185+j*.020;z=.131+j*.010
+  for k in [-1,1]:
+   oval('Eyelet',foot(k*.058,y+.014,z-.013),(.009,.009,.006),silver,n=12)
+  tube('Lace',[(*foot(x*.061,y+.015*x*x,z-.014*x*x+.002*sin(x*pi+j)),.007) for x in [t*2-1 for t in seq(18)]],suede,.66,axis=(0,0,1))
+ for k in [-1,1]:
+  tube('Quarter stripe',[(*foot(k*x,y,z),r) for x,y,z,r in [(.106,-.129,.076,.005),(.11,-.101,.086,.009),(.106,-.052,.105,.011),(.104,.018,.112,.005)]],orange,.38,axis=(1,0,0),res=18)
+ for j in range(3):
+  for k in [-1,1]:
+   oval('Perforation',foot(.017*j*k,-.199+.006*j,.115+.001*j),(.002,.003,.0018),trim,n=8)
+if 'body' in sys.argv:
+ for a in [0,90,168,-29]:render('m'+str(a),a,1.14,2.52,456,850)
+ render('detail',37,.49,1.12,630,630);sys.exit()
+
+
+
+# Shared bind pose. Keep each clothing region independently selectable.
+arm=b.data.armatures.new('Mika rest')
+rig=b.data.objects.new('Mika',arm);S.collection.objects.link(rig)
+b.context.view_layer.objects.active=rig;b.ops.object.mode_set(mode='EDIT')
+def bone(name,a,c,parent=None):
+ e=arm.edit_bones.new(name);e.head=a;e.tail=c
+ if parent:e.parent=arm.edit_bones[parent]
+bone('Root',(0,0,0),(0,0,.25))
+bone('Hips',(0,0,.77),(0,0,.93),'Root')
+bone('Spine',(0,0,.93),(0,0,1.492),'Hips')
+bone('Neck',(0,0,1.492),(0,0,1.649),'Spine')
+bone('Head',(0,0,1.649),(0,0,2.127),'Neck')
+for s in [-1,1]:
+ side='L' if s==1 else 'R'
+ for labels,points,parent in [
+ (['Arm','Forearm','Hand'],[(.227,0,1.421),(.299,0,1.13),(.322,-.057,.812),(.322,-.067,.686)],'Spine'),
+ (['Leg','Shin','Foot'],[(.114,0,.766),(.136,-.015,.47),(.156,0,.139),(.169,-.15,.058)],'Hips')]:
+  for label,a,c in zip(labels,points,points[1:]):
+   bone(label+side,(s*a[0],*a[1:]),(s*c[0],*c[1:]),parent);parent=label+side
+b.ops.object.mode_set(mode='OBJECT')
+# Group by part before assigning weights to avoid thousands of redundant bindings.
+groups={}
+for o in parts:
+ key=o['slot']
+ if key=='skin' and o.name!='Neck':key='arms'
+ if o.name.startswith(('Sleeve','Turn')):key='sleeves'
+ if key=='jeans' and o!=pants:key='seams'
+ if o==head:key='head'
+ if o.name.startswith('Helix'):key='ears'
+ groups.setdefault(key,[]).append(o)
+parts=[]
+for key,items in groups.items():
+ b.ops.object.select_all(action='DESELECT')
+ for o in items:o.select_set(True)
+ o=items[0];b.context.view_layer.objects.active=o
+ if len(items)>1:b.ops.object.join()
+ o.name='Mika_'+key;o['slot']=key;o['rig']='rost-2';parts.append(o)
+ if key in ['head','face']:
+  o.shape_key_add(name='Basis')
+  for name in ['JawWidth','Smile','Nose']:
+   k=o.shape_key_add(name=name,from_mix=False);k.value=0
+   for v in k.data:
+    x,y,z=v.co
+    if name=='JawWidth':v.co.x+=.094*x*g((z-1.687)/.058)
+    if name=='Smile' and y<-.10:v.co.z+=.008*g((abs(x)-.066)/.033)*g((z-1.72)/.025)
+    if name=='Nose' and y<-.15:v.co.y-=.013*g(x/.043)*g((z-1.779)/.038)
+ bins={}
+ for v in o.data.vertices:
+  x,y,z=v.co;side='L' if x>0 else 'R'
+  if key in ('face','head','shades','hair','ears'):weights={'Head':1}
+  elif key in ('arms','sleeves'):
+   a=ease((z-1.063)/.143);h=ease((.854-z)/.079)
+   weights={'Arm'+side:a,'Forearm'+side:1-a-h,'Hand'+side:h}
+  elif key=='skin':
+   a=ease((z-1.495)/.088);weights={'Neck':a,'Spine':1-a}
+  elif key=='kicks':weights={'Foot'+side:1}
+  elif key in ('jeans','seams'):
+   a=ease((.56-z)/.164);h=max(ease((z-.699)/.124),ease((.089-abs(x))/.066)*(1-a))
+   weights={'Hips':h,'Leg'+side:1-a-h,'Shin'+side:a}
+  else:
+   a=ease((z-.87)/.31);weights={'Spine':a,'Hips':1-a}
+  for label,w in weights.items():
+   amount=round(w*255)
+   if amount>0:bins.setdefault((label,amount),[]).append(v.index)
+ for (label,amount),indices in bins.items():
+  group=o.vertex_groups.get(label) or o.vertex_groups.new(name=label)
+  group.add(indices,amount/255,'REPLACE')
+ o.parent=rig;o.modifiers.new('Deform','ARMATURE').object=rig
+camera(-24,1.139,2.52,780,1200)
+S.cycles.samples=32
+b.context.preferences.filepaths.save_version=0
+b.ops.object.select_all(action='DESELECT')
+for o in parts+[rig]:o.select_set(True)
+b.context.view_layer.objects.active=rig
+b.ops.wm.save_as_mainfile(filepath=str(out/'Mika.blend'),compress=True)
+# Only simplify export copies. The master stays at sculpt resolution.
+for o in parts:
+ ratio={'vest':.44,'hair':.49,'jeans':.63,'arms':.61,'kicks':.51,'tee':.63,'sleeves':.64}.get(o['slot'])
+ if not ratio:continue
+ b.context.view_layer.objects.active=o
+ md=o.modifiers.new('Web','DECIMATE');md.ratio=ratio
+ b.ops.object.modifier_move_to_index(modifier=md.name,index=0)
+ b.ops.object.modifier_apply(modifier=md.name)
+b.context.view_layer.objects.active=rig
+b.ops.export_scene.gltf(filepath=str(out/'Mika.glb'),use_selection=True,export_extras=True,export_animations=False,export_morph_normal=False,export_yup=True,export_vertex_color='ACTIVE')
+def hero(size,samples):
+ from mathutils import Matrix
+ glasses(True)
+ S.cycles.samples=samples
+ def rotate(name,x,y,z):
+  p=rig.pose.bones[name];m=p.matrix.copy()
+  rot=Matrix.Rotation(radians(z),4,'Z')@Matrix.Rotation(radians(y),4,'Y')@Matrix.Rotation(radians(x),4,'X')
+  p.matrix=Matrix.Translation(m.translation)@rot@Matrix.Translation(-m.translation)@m
+  b.context.view_layer.update()
+ rotate('Spine',0,-2,-6)
+ rotate('Head',-3,6,24)
+ rotate('ArmR',-8,3,0)
+ rotate('ForearmR',-17,-2,0)
+ rotate('ArmL',18,-3,0)
+ rotate('ForearmL',-20,8,0)
+ for o in parts:
+  if o.data.shape_keys:o.data.shape_keys.key_blocks['Smile'].value=.45
+ render('hero',24,1.14,2.52,int(size*.68),size)
+if 'pose' in sys.argv:
+ hero(860,7);sys.exit()
+if 'quick' in sys.argv:
+ S.cycles.samples=6
+ render('quick',-22,1.14,2.52,528,900)
+ render('shoe',30,.178,.72,600,400)
+ glasses(False);render('eyes',20,1.914,.826,560,560)
+ sys.exit()
+S.cycles.samples=20
+for a,label in [(-31,'three-quarter'),(0,'front'),(90,'side-view'),(180,'back')]:
+ render(label,a,1.138,2.49,820,1340)
+render('portrait',-18,1.828,1.07,1040,1040)
+glasses(False);render('face',23,1.883,.921,1040,1040)
+
+
+
+
+
+hero(1400,24)

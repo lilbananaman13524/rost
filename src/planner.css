@@ -1,0 +1,574 @@
+/* Daily planner */
+.taskMenu {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 20px;
+  padding: 6px;
+  gap: 3px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.taskMenu button {
+  min-height: 56px;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 22px auto;
+  align-items: center;
+  gap: 3px;
+  color: var(--sub);
+}
+.taskMenu button b {
+  font-size: 15px;
+  color: var(--fg);
+}
+.taskMenu button span {
+  font-size: clamp(11px, 3vw, 13px);
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+}
+.taskMenu button[aria-pressed="true"] {
+  color: var(--fg);
+}
+.taskMenu button[aria-pressed="true"] span {
+  font-weight: 750;
+}
+.taskMenu button svg {
+  width: 18px;
+  height: 18px;
+}
+.plannerLinks,
+.repeatPresets,
+.taskButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 9px 0;
+}
+.plannerLinks button,
+.taskButtons button,
+.repeatPresets button,
+.checkEditor button {
+  padding: 8px 12px;
+  min-height: 39px;
+  font-size: 13px;
+  border-radius: 12px;
+}
+.plannerLinks button {
+  background: transparent;
+  color: var(--sub);
+  flex: 1;
+}
+.plannerLinks button[aria-expanded="true"],
+.repeatPresets button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--fg);
+  border-color: var(--accent);
+}
+.templateShelf,
+.routinePanel,
+.schedule,
+.checkEditor:has(input) {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  margin: 12px 0;
+}
+.templateShelf .row button:first-child {
+  text-align: left;
+  flex: 1;
+  justify-content: start;
+}
+.templateShelf .row + .row,
+.routinePanel > div {
+  margin-top: 8px;
+}
+.routinePanel summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.routinePanel > div {
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--line);
+}
+.taskGroupTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sub);
+  font-size: 14px;
+  margin: 18px 0 4px;
+}
+.taskGroupTitle small {
+  border-radius: 8px;
+  padding: 3px 7px;
+  background: var(--tint);
+  color: var(--fg);
+}
+.taskRow .row {
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.taskRow .grow b {
+  line-height: 1.32;
+}
+.taskRow .grow small {
+  margin-top: 4px;
+}
+.taskRow .taskStar {
+  padding: 4px;
+  min-width: 36px;
+  border: none;
+}
+.taskRow .late {
+  color: var(--edge);
+}
+.taskRow .taskDescription {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.taskRow:has(> details[open]) .taskDescription {
+  display: block;
+}
+.taskRow > details > summary {
+  font-size: 13px;
+  color: var(--sub);
+  cursor: pointer;
+  padding: 9px 0 8px 36px;
+}
+.taskRow > details[open] {
+  padding-bottom: 10px;
+}
+.taskRow .taskCommands {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+.taskButtons button {
+  flex-grow: 1;
+}
+.taskButtons button svg {
+  flex-shrink: 0;
+}
+.taskRow .taskCommands .row {
+  align-items: end;
+}
+.taskRow .taskCommands .row label {
+  margin: 0;
+  min-width: 0;
+}
+.taskRow .reschedule {
+  border-radius: 14px;
+  background: var(--bg);
+  padding: 10px;
+}
+.taskRow .reschedule summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 3px;
+  font-size: 14px;
+}
+.taskDates {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+.taskDates label,
+.taskDates input {
+  min-width: 0;
+  max-width: 100%;
+}
+.taskDates input {
+  padding: 9px 7px;
+  font-size: 14px;
+}
+.taskSteps {
+  margin: 8px 0 0 35px;
+}
+.taskSteps label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  margin: 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+.taskSteps input,
+.checkEditor input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.taskSteps input:checked + span {
+  text-decoration: line-through;
+  color: var(--sub);
+}
+.checkEditor .row {
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.checkEditor .row button {
+  padding: 0;
+  min-width: 38px;
+  font-size: 20px;
+}
+.checkEditor small {
+  margin-top: 6px;
+}
+.impact {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--tint);
+  border-radius: 15px;
+  font-size: 14px;
+}
+.impact small {
+  margin-top: 3px;
+  color: var(--fg);
+  font-size: 13px;
+}
+.notice .noticeLink {
+  width: auto;
+  min-height: 40px;
+  color: inherit;
+  font-size: 12px;
+  max-width: 90px;
+}
+.taskRow strong {
+  font-variant-numeric: tabular-nums;
+}
+.taskDates input,
+.checkEditor input {
+  font-size: 16px;
+}
+.schedule .week button {
+  min-width: 0;
+  padding: 6px 1px;
+}
+.schedule .week {
+  gap: 4px;
+}
+.taskDates input[type="date"] {
+  font-size: 14px;
+}
+@media (max-width: 390px) {
+  .taskMenu button {
+    padding: 7px 5px;
+  }
+  .taskMenu button span {
+    font-size: 11px;
+  }
+  .taskRow .taskStar {
+    min-width: 30px;
+  }
+  .taskRow strong {
+    padding: 5px 6px;
+  }
+  .repeatPresets {
+    gap: 4px;
+  }
+  .repeatPresets button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .taskDates {
+    gap: 6px;
+  }
+}
+@media (min-width: 960px) {
+  .results {
+    min-height: 340px;
+  }
+}
+
+.taskRow .taskSkills {
+  margin: 4px 0 0 36px;
+  color: var(--edge);
+  font-size: 12px;
+}
+.taskRow .taskButtons button {
+  min-width: 0;
+}
+.taskRow .taskDates label {
+  margin: 8px 0;
+}
+.taskRow details p {
+  font-size: 14px;
+}
+.taskRow .taskSteps label:has(input:checked) span {
+  opacity: 0.8;
+}
+.taskRow .taskCommands .reschedule button {
+  min-height: 40px;
+}
+.taskRow .taskCommands .reschedule .taskButtons button {
+  padding: 6px 8px;
+}
+.taskRow .check:enabled:active {
+  background: var(--tint);
+}
+.taskMenu button[aria-pressed="true"] {
+  background: var(--tint);
+}
+.taskMenu button:focus-visible {
+  outline-offset: -3px;
+}
+.taskMenu button {
+  min-width: 0;
+}
+.taskMenu button span {
+  font-size: 12px;
+}
+.taskMenu {
+  margin-top: 8px;
+}
+@media (max-width: 365px) {
+  .taskMenu button span {
+    font-size: 11px;
+  }
+}
+
+.quickDates {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px 6px;
+}
+.quickDates button {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  padding: 5px 3px;
+  font-size: 12px;
+  min-height: 36px;
+  border-radius: 12px;
+}
+.quickDates button[aria-pressed="true"] {
+  color: var(--fg);
+  background: var(--tint);
+}
+.daySummary {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.daySummary progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 10px;
+  background: var(--line);
+  border: 0;
+  appearance: none;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.daySummary progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.daySummary progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.daySummary progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.earlierLink,
+.measureToggle,
+.clearGrouping {
+  background: transparent;
+  font-size: 13px;
+  padding: 6px 4px;
+  min-height: 40px;
+  border: none;
+  color: var(--sub);
+}
+.taskRow small.taskSkills {
+  color: var(--sub);
+}
+.taskRow .impact span {
+  font-weight: 680;
+}
+.taskRow .check:disabled:not(.primary) {
+  opacity: 0.42;
+}
+.taskRow .taskCommands .taskDates {
+  gap: 6px;
+}
+.taskRow .taskCommands .taskDates input {
+  padding: 5px 3px;
+}
+.taskRow .taskCommands .taskDates label {
+  font-size: 12px;
+}
+.taskRow .taskCommands small {
+  line-height: 1.55;
+}
+.taskRow .taskDescription {
+  white-space: pre-wrap;
+}
+.taskRow .taskCommands .taskButtons {
+  margin-bottom: 4px;
+}
+.notice .noticeLink {
+  font-weight: 600;
+  line-height: 1.2;
+}
+.notice > span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+@media (max-width: 380px) {
+  .notice {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+
+.notice.xpNotice {
+  background: var(--brand);
+  line-height: 1.45;
+}
+.notice.xpNotice button.noticeLink {
+  padding: 2px 6px;
+  max-width: 92px;
+  width: auto;
+  font-size: 12px;
+}
+.taskRow[data-state="done"] .grow > b {
+  color: var(--sub);
+}
+.taskRow details .impact {
+  border-left: 3px solid var(--accent);
+}
+.taskMenu button:not([aria-pressed="true"]) {
+  color: var(--sub);
+}
+.taskMenu button span {
+  font-size: clamp(11px, 3vw, 13px);
+}
+.taskRow .taskCommands .reschedule > button {
+  width: 100%;
+}
+.taskButtons button {
+  overflow-wrap: anywhere;
+}
+.grid.taskFilters .picker {
+  min-width: 0;
+}
+.taskRow .grow {
+  overflow-wrap: anywhere;
+}
+.plannerLinks button,
+.repeatPresets button,
+.taskButtons button {
+  min-height: 42px;
+}
+.taskDates input {
+  appearance: none;
+  min-height: 44px;
+}
+.grid.taskDates label {
+  min-width: 0;
+}
+.taskRow .taskSteps input {
+  margin: 0;
+  min-height: 0;
+}
+.impact span {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.quickTask .draftTools button {
+  width: auto;
+  padding: 6px;
+  color: var(--edge);
+  font-size: 13px;
+}
+.taskEditor .weights .weightTools button {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  padding: 7px 5px;
+}
+.taskEditor .schedule .week {
+  gap: 4px;
+}
+.taskEditor .schedule .week button {
+  font-size: 13px;
+  min-width: 0;
+  padding: 6px 1px;
+}
+.taskEditor .repeatPresets button {
+  min-width: 0;
+}
+.taskEditor .taskDates input {
+  min-height: 44px;
+}
+.taskEditor input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+.taskEditor .measureToggle svg {
+  transition: transform 0.16s ease;
+}
+.taskEditor .measureToggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.taskRow .taskCommands .taskButtons button {
+  min-height: 42px;
+}
+.taskRow .reschedule > button {
+  width: 100%;
+}
+.taskRow .taskSteps span {
+  overflow-wrap: anywhere;
+}
+.taskRow .taskCommands .taskButtons button:disabled {
+  opacity: 0.62;
+}
+.taskMenu button:not([aria-pressed="true"]) {
+  color: var(--sub);
+}
+
+.weights .xpSettings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.weights .xpSettings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  color: var(--fg);
+  cursor: pointer;
+}
+.weights .xpSettings input {
+  width: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.weights .weightTools {
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+.weights .weightTools small {
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.weights input[type="range"] {
+  accent-color: var(--accent);
+  min-width: 0;
+}

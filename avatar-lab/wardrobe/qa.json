@@ -1,0 +1,809 @@
+{
+  "items": 75,
+  "outfits": [
+    {
+      "top": {
+        "id": "coast",
+        "color": "#21857a"
+      },
+      "bottom": {
+        "id": "trail",
+        "color": "#344660"
+      },
+      "hat": {
+        "id": "cedar",
+        "color": "#267562"
+      },
+      "eyewear": {
+        "id": "ink",
+        "color": "#393047"
+      }
+    },
+    {
+      "top": {
+        "id": "river",
+        "color": "#4367a1"
+      },
+      "bottom": {
+        "id": "dune",
+        "color": "#ad7743"
+      },
+      "hat": {
+        "id": "summit",
+        "color": "#b33e58"
+      },
+      "eyewear": {
+        "id": "orbit",
+        "color": "#965b36"
+      }
+    },
+    {
+      "top": {
+        "id": "maple",
+        "color": "#c16543"
+      },
+      "bottom": {
+        "id": "press",
+        "color": "#515564"
+      },
+      "hat": {
+        "id": "pitch",
+        "color": "#4566a3"
+      },
+      "eyewear": {
+        "id": "pilot",
+        "color": "#a77836"
+      }
+    },
+    {
+      "top": {
+        "id": "mist",
+        "color": "#7260a2"
+      },
+      "bottom": {
+        "id": "sprinter",
+        "color": "#213959"
+      },
+      "hat": {
+        "id": "delta",
+        "color": "#9e7246"
+      },
+      "eyewear": {
+        "id": "iris",
+        "color": "#932344"
+      }
+    },
+    {
+      "top": {
+        "id": "polo",
+        "color": "#35598a"
+      },
+      "bottom": {
+        "id": "cargo",
+        "color": "#64704a"
+      },
+      "hat": {
+        "id": "artist",
+        "color": "#9a4554"
+      },
+      "eyewear": {
+        "id": "velocity",
+        "color": "#284966"
+      }
+    },
+    {
+      "top": {
+        "id": "track",
+        "color": "#bd4742"
+      },
+      "bottom": {
+        "id": "chino",
+        "color": "#b28a60"
+      },
+      "hat": {
+        "id": "cedar",
+        "color": "#267562"
+      },
+      "eyewear": {
+        "id": "ink",
+        "color": "#393047"
+      }
+    },
+    {
+      "top": {
+        "id": "box",
+        "color": "#534488"
+      },
+      "bottom": {
+        "id": "flares",
+        "color": "#744158"
+      },
+      "hat": {
+        "id": "summit",
+        "color": "#b33e58"
+      },
+      "eyewear": {
+        "id": "orbit",
+        "color": "#965b36"
+      }
+    },
+    {
+      "top": {
+        "id": "vneck",
+        "color": "#8c4654"
+      },
+      "bottom": {
+        "id": "rally",
+        "color": "#383340"
+      },
+      "hat": {
+        "id": "pitch",
+        "color": "#4566a3"
+      },
+      "eyewear": {
+        "id": "pilot",
+        "color": "#a77836"
+      }
+    },
+    {
+      "top": {
+        "id": "goal",
+        "color": "#306354"
+      },
+      "bottom": {
+        "id": "canvas",
+        "color": "#a16a49"
+      },
+      "hat": {
+        "id": "delta",
+        "color": "#9e7246"
+      },
+      "eyewear": {
+        "id": "iris",
+        "color": "#932344"
+      }
+    },
+    {
+      "top": {
+        "id": "arc",
+        "color": "#a56349"
+      },
+      "bottom": {
+        "id": "wide",
+        "color": "#466374"
+      },
+      "hat": {
+        "id": "artist",
+        "color": "#9a4554"
+      },
+      "eyewear": {
+        "id": "velocity",
+        "color": "#284966"
+      }
+    },
+    {
+      "top": {
+        "id": "varsity",
+        "color": "#405278"
+      },
+      "bottom": {
+        "id": "park",
+        "color": "#565282"
+      },
+      "hat": {
+        "id": "cedar",
+        "color": "#267562"
+      },
+      "eyewear": {
+        "id": "ink",
+        "color": "#393047"
+      }
+    },
+    {
+      "top": {
+        "id": "skipper",
+        "color": "#266c87"
+      },
+      "bottom": {
+        "id": "pace",
+        "color": "#2c726c"
+      },
+      "hat": {
+        "id": "summit",
+        "color": "#b33e58"
+      },
+      "eyewear": {
+        "id": "orbit",
+        "color": "#965b36"
+      }
+    },
+    {
+      "top": {
+        "id": "tour",
+        "color": "#308278"
+      },
+      "bottom": {
+        "id": "deck",
+        "color": "#44658b"
+      },
+      "hat": {
+        "id": "pitch",
+        "color": "#4566a3"
+      },
+      "eyewear": {
+        "id": "pilot",
+        "color": "#a77836"
+      }
+    },
+    {
+      "top": {
+        "id": "mariner",
+        "color": "#335176"
+      },
+      "bottom": {
+        "id": "hike",
+        "color": "#956446"
+      },
+      "hat": {
+        "id": "delta",
+        "color": "#9e7246"
+      },
+      "eyewear": {
+        "id": "iris",
+        "color": "#932344"
+      }
+    },
+    {
+      "top": {
+        "id": "henley",
+        "color": "#9f5939"
+      },
+      "bottom": {
+        "id": "metro",
+        "color": "#665147"
+      },
+      "hat": {
+        "id": "artist",
+        "color": "#9a4554"
+      },
+      "eyewear": {
+        "id": "velocity",
+        "color": "#284966"
+      }
+    },
+    {
+      "top": {
+        "id": "cross",
+        "color": "#247566"
+      },
+      "bottom": {
+        "id": "remix",
+        "color": "#445377"
+      },
+      "hat": {
+        "id": "cedar",
+        "color": "#267562"
+      },
+      "eyewear": {
+        "id": "ink",
+        "color": "#393047"
+      }
+    },
+    {
+      "top": {
+        "id": "layer",
+        "color": "#814b69"
+      },
+      "bottom": {
+        "id": "race",
+        "color": "#b13e4e"
+      },
+      "hat": {
+        "id": "summit",
+        "color": "#b33e58"
+      },
+      "eyewear": {
+        "id": "orbit",
+        "color": "#965b36"
+      }
+    },
+    {
+      "top": {
+        "id": "alps",
+        "color": "#355884"
+      },
+      "bottom": {
+        "id": "bermuda",
+        "color": "#42577c"
+      },
+      "hat": {
+        "id": "pitch",
+        "color": "#4566a3"
+      },
+      "eyewear": {
+        "id": "pilot",
+        "color": "#a77836"
+      }
+    },
+    {
+      "top": {
+        "id": "ivy",
+        "color": "#483159"
+      },
+      "bottom": {
+        "id": "beach",
+        "color": "#208888"
+      },
+      "hat": {
+        "id": "delta",
+        "color": "#9e7246"
+      },
+      "eyewear": {
+        "id": "iris",
+        "color": "#932344"
+      }
+    },
+    {
+      "top": {
+        "id": "braid",
+        "color": "#c89052"
+      },
+      "bottom": {
+        "id": "court",
+        "color": "#634391"
+      },
+      "hat": {
+        "id": "artist",
+        "color": "#9a4554"
+      },
+      "eyewear": {
+        "id": "velocity",
+        "color": "#284966"
+      }
+    },
+    {
+      "top": {
+        "id": "shawl",
+        "color": "#377064"
+      },
+      "bottom": {
+        "id": "safari",
+        "color": "#80744c"
+      },
+      "hat": {
+        "id": "cedar",
+        "color": "#267562"
+      },
+      "eyewear": {
+        "id": "ink",
+        "color": "#393047"
+      }
+    },
+    {
+      "top": {
+        "id": "zipper",
+        "color": "#295478"
+      },
+      "bottom": {
+        "id": "sail",
+        "color": "#92574b"
+      },
+      "hat": {
+        "id": "summit",
+        "color": "#b33e58"
+      },
+      "eyewear": {
+        "id": "orbit",
+        "color": "#965b36"
+      }
+    },
+    {
+      "top": {
+        "id": "duffle",
+        "color": "#805146"
+      },
+      "bottom": {
+        "id": "block",
+        "color": "#393e56"
+      },
+      "hat": {
+        "id": "pitch",
+        "color": "#4566a3"
+      },
+      "eyewear": {
+        "id": "pilot",
+        "color": "#a77836"
+      }
+    },
+    {
+      "top": {
+        "id": "cardigan",
+        "color": "#7f4352"
+      },
+      "bottom": {
+        "id": "trail",
+        "color": "#344660"
+      },
+      "hat": {
+        "id": "delta",
+        "color": "#9e7246"
+      },
+      "eyewear": {
+        "id": "iris",
+        "color": "#932344"
+      }
+    },
+    {
+      "top": {
+        "id": "cocoon",
+        "color": "#976797"
+      },
+      "bottom": {
+        "id": "dune",
+        "color": "#ad7743"
+      },
+      "hat": {
+        "id": "artist",
+        "color": "#9a4554"
+      },
+      "eyewear": {
+        "id": "velocity",
+        "color": "#284966"
+      }
+    },
+    {
+      "top": {
+        "id": "ridge",
+        "color": "#306363"
+      },
+      "bottom": {
+        "id": "press",
+        "color": "#515564"
+      },
+      "hat": {
+        "id": "cedar",
+        "color": "#267562"
+      },
+      "eyewear": {
+        "id": "ink",
+        "color": "#393047"
+      }
+    },
+    {
+      "top": {
+        "id": "fjord",
+        "color": "#3d5492"
+      },
+      "bottom": {
+        "id": "sprinter",
+        "color": "#213959"
+      },
+      "hat": {
+        "id": "summit",
+        "color": "#b33e58"
+      },
+      "eyewear": {
+        "id": "orbit",
+        "color": "#965b36"
+      }
+    },
+    {
+      "top": {
+        "id": "campus",
+        "color": "#883d43"
+      },
+      "bottom": {
+        "id": "cargo",
+        "color": "#64704a"
+      },
+      "hat": {
+        "id": "pitch",
+        "color": "#4566a3"
+      },
+      "eyewear": {
+        "id": "pilot",
+        "color": "#a77836"
+      }
+    },
+    {
+      "top": {
+        "id": "storm",
+        "color": "#344661"
+      },
+      "bottom": {
+        "id": "chino",
+        "color": "#b28a60"
+      },
+      "hat": {
+        "id": "delta",
+        "color": "#9e7246"
+      },
+      "eyewear": {
+        "id": "iris",
+        "color": "#932344"
+      }
+    },
+    {
+      "top": {
+        "id": "reed",
+        "color": "#a57859"
+      },
+      "bottom": {
+        "id": "flares",
+        "color": "#744158"
+      },
+      "hat": {
+        "id": "artist",
+        "color": "#9a4554"
+      },
+      "eyewear": {
+        "id": "velocity",
+        "color": "#284966"
+      }
+    },
+    {
+      "top": {
+        "id": "snow",
+        "color": "#36778d"
+      },
+      "bottom": {
+        "id": "rally",
+        "color": "#383340"
+      },
+      "hat": {
+        "id": "cedar",
+        "color": "#267562"
+      },
+      "eyewear": {
+        "id": "ink",
+        "color": "#393047"
+      }
+    },
+    {
+      "top": {
+        "id": "rush",
+        "color": "#325575"
+      },
+      "bottom": {
+        "id": "canvas",
+        "color": "#a16a49"
+      },
+      "hat": {
+        "id": "summit",
+        "color": "#b33e58"
+      },
+      "eyewear": {
+        "id": "orbit",
+        "color": "#965b36"
+      }
+    },
+    {
+      "top": {
+        "id": "cloud",
+        "color": "#b65e62"
+      },
+      "bottom": {
+        "id": "wide",
+        "color": "#466374"
+      },
+      "hat": {
+        "id": "pitch",
+        "color": "#4566a3"
+      },
+      "eyewear": {
+        "id": "pilot",
+        "color": "#a77836"
+      }
+    },
+    {
+      "top": {
+        "id": "dock",
+        "color": "#296755"
+      },
+      "bottom": {
+        "id": "park",
+        "color": "#565282"
+      },
+      "hat": {
+        "id": "delta",
+        "color": "#9e7246"
+      },
+      "eyewear": {
+        "id": "iris",
+        "color": "#932344"
+      }
+    },
+    {
+      "top": {
+        "id": "academy",
+        "color": "#813e47"
+      },
+      "bottom": {
+        "id": "pace",
+        "color": "#2c726c"
+      },
+      "hat": {
+        "id": "artist",
+        "color": "#9a4554"
+      },
+      "eyewear": {
+        "id": "velocity",
+        "color": "#284966"
+      }
+    },
+    {
+      "top": {
+        "id": "relay",
+        "color": "#5a4784"
+      },
+      "bottom": {
+        "id": "deck",
+        "color": "#44658b"
+      },
+      "hat": {
+        "id": "cedar",
+        "color": "#267562"
+      },
+      "eyewear": {
+        "id": "ink",
+        "color": "#393047"
+      }
+    },
+    {
+      "top": {
+        "id": "street",
+        "color": "#405477"
+      },
+      "bottom": {
+        "id": "hike",
+        "color": "#956446"
+      },
+      "hat": {
+        "id": "summit",
+        "color": "#b33e58"
+      },
+      "eyewear": {
+        "id": "orbit",
+        "color": "#965b36"
+      }
+    },
+    {
+      "top": {
+        "id": "oxford",
+        "color": "#6a8fbe"
+      },
+      "bottom": {
+        "id": "metro",
+        "color": "#665147"
+      },
+      "hat": {
+        "id": "pitch",
+        "color": "#4566a3"
+      },
+      "eyewear": {
+        "id": "pilot",
+        "color": "#a77836"
+      }
+    },
+    {
+      "top": {
+        "id": "flannel",
+        "color": "#974242"
+      },
+      "bottom": {
+        "id": "remix",
+        "color": "#445377"
+      },
+      "hat": {
+        "id": "delta",
+        "color": "#9e7246"
+      },
+      "eyewear": {
+        "id": "iris",
+        "color": "#932344"
+      }
+    },
+    {
+      "top": {
+        "id": "bow",
+        "color": "#bb916f"
+      },
+      "bottom": {
+        "id": "race",
+        "color": "#b13e4e"
+      },
+      "hat": {
+        "id": "artist",
+        "color": "#9a4554"
+      },
+      "eyewear": {
+        "id": "velocity",
+        "color": "#284966"
+      }
+    },
+    {
+      "top": {
+        "id": "resort",
+        "color": "#367866"
+      },
+      "bottom": {
+        "id": "bermuda",
+        "color": "#42577c"
+      },
+      "hat": {
+        "id": "cedar",
+        "color": "#267562"
+      },
+      "eyewear": {
+        "id": "ink",
+        "color": "#393047"
+      }
+    },
+    {
+      "top": {
+        "id": "field",
+        "color": "#746544"
+      },
+      "bottom": {
+        "id": "beach",
+        "color": "#208888"
+      },
+      "hat": {
+        "id": "summit",
+        "color": "#b33e58"
+      },
+      "eyewear": {
+        "id": "orbit",
+        "color": "#965b36"
+      }
+    }
+  ],
+  "uniqueShapes": 75,
+  "poses": [
+    "idle",
+    "stride",
+    "sit",
+    "read",
+    "wave",
+    "stretch",
+    "draw",
+    "work"
+  ],
+  "frames": 6720,
+  "hairFits": 200,
+  "vertices": 154629600,
+  "maxDraws": 18,
+  "maxTriangles": 68910,
+  "elapsedMs": 125303,
+  "benchmarks": [
+    {
+      "outfit": {},
+      "medianMs": 1.3000000002793968,
+      "draws": 19,
+      "triangles": 24166
+    },
+    {
+      "outfit": {
+        "top": {
+          "id": "field",
+          "color": "#746544"
+        },
+        "bottom": {
+          "id": "beach",
+          "color": "#208888"
+        },
+        "hat": {
+          "id": "summit",
+          "color": "#b33e58"
+        },
+        "eyewear": {
+          "id": "orbit",
+          "color": "#965b36"
+        }
+      },
+      "medianMs": 1.2999999998137355,
+      "draws": 18,
+      "triangles": 57356
+    }
+  ]
+}

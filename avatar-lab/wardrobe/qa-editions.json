@@ -1,0 +1,323 @@
+{
+  "items": 102,
+  "outfits": [
+    {
+      "top": {
+        "id": "edition-pace",
+        "color": "#144b56"
+      },
+      "bottom": {
+        "id": "edition-oxford",
+        "color": "#734634"
+      },
+      "hat": {
+        "id": "edition-cadet",
+        "color": "#243853"
+      },
+      "eyewear": {
+        "id": "edition-prism",
+        "color": "#184c4e"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-sunprint",
+        "color": "#773451"
+      },
+      "bottom": {
+        "id": "edition-trek",
+        "color": "#344b40"
+      },
+      "hat": {
+        "id": "edition-poet",
+        "color": "#66402e"
+      },
+      "eyewear": {
+        "id": "edition-vector",
+        "color": "#253253"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-riviera",
+        "color": "#244675"
+      },
+      "bottom": {
+        "id": "edition-rally",
+        "color": "#233457"
+      },
+      "hat": {
+        "id": "edition-lynx",
+        "color": "#453064"
+      },
+      "eyewear": {
+        "id": "edition-phoenix",
+        "color": "#852540"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-watchman",
+        "color": "#385c72"
+      },
+      "bottom": {
+        "id": "edition-relay",
+        "color": "#8d293d"
+      },
+      "hat": {
+        "id": "edition-cadet",
+        "color": "#243853"
+      },
+      "eyewear": {
+        "id": "edition-prism",
+        "color": "#184c4e"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-slalom",
+        "color": "#833448"
+      },
+      "bottom": {
+        "id": "edition-marina",
+        "color": "#285577"
+      },
+      "hat": {
+        "id": "edition-poet",
+        "color": "#66402e"
+      },
+      "eyewear": {
+        "id": "edition-vector",
+        "color": "#253253"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-sonar",
+        "color": "#193847"
+      },
+      "bottom": {
+        "id": "edition-mosaic",
+        "color": "#553a69"
+      },
+      "hat": {
+        "id": "edition-lynx",
+        "color": "#453064"
+      },
+      "eyewear": {
+        "id": "edition-phoenix",
+        "color": "#852540"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-scholar",
+        "color": "#314835"
+      },
+      "bottom": {
+        "id": "edition-oxford",
+        "color": "#734634"
+      },
+      "hat": {
+        "id": "edition-cadet",
+        "color": "#243853"
+      },
+      "eyewear": {
+        "id": "edition-prism",
+        "color": "#184c4e"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-opera",
+        "color": "#762940"
+      },
+      "bottom": {
+        "id": "edition-trek",
+        "color": "#344b40"
+      },
+      "hat": {
+        "id": "edition-poet",
+        "color": "#66402e"
+      },
+      "eyewear": {
+        "id": "edition-vector",
+        "color": "#253253"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-borealis",
+        "color": "#343562"
+      },
+      "bottom": {
+        "id": "edition-rally",
+        "color": "#233457"
+      },
+      "hat": {
+        "id": "edition-lynx",
+        "color": "#453064"
+      },
+      "eyewear": {
+        "id": "edition-phoenix",
+        "color": "#852540"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-summit",
+        "color": "#244c52"
+      },
+      "bottom": {
+        "id": "edition-relay",
+        "color": "#8d293d"
+      },
+      "hat": {
+        "id": "edition-cadet",
+        "color": "#243853"
+      },
+      "eyewear": {
+        "id": "edition-prism",
+        "color": "#184c4e"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-kintsugi",
+        "color": "#493569"
+      },
+      "bottom": {
+        "id": "edition-marina",
+        "color": "#285577"
+      },
+      "hat": {
+        "id": "edition-poet",
+        "color": "#66402e"
+      },
+      "eyewear": {
+        "id": "edition-vector",
+        "color": "#253253"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-orbiter",
+        "color": "#243249"
+      },
+      "bottom": {
+        "id": "edition-mosaic",
+        "color": "#553a69"
+      },
+      "hat": {
+        "id": "edition-lynx",
+        "color": "#453064"
+      },
+      "eyewear": {
+        "id": "edition-phoenix",
+        "color": "#852540"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-milonga",
+        "color": "#953d32"
+      },
+      "bottom": {
+        "id": "edition-oxford",
+        "color": "#734634"
+      },
+      "hat": {
+        "id": "edition-cadet",
+        "color": "#243853"
+      },
+      "eyewear": {
+        "id": "edition-prism",
+        "color": "#184c4e"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-ranger",
+        "color": "#486253"
+      },
+      "bottom": {
+        "id": "edition-trek",
+        "color": "#344b40"
+      },
+      "hat": {
+        "id": "edition-poet",
+        "color": "#66402e"
+      },
+      "eyewear": {
+        "id": "edition-vector",
+        "color": "#253253"
+      }
+    },
+    {
+      "top": {
+        "id": "edition-rector",
+        "color": "#37314e"
+      },
+      "bottom": {
+        "id": "edition-rally",
+        "color": "#233457"
+      },
+      "hat": {
+        "id": "edition-lynx",
+        "color": "#453064"
+      },
+      "eyewear": {
+        "id": "edition-phoenix",
+        "color": "#852540"
+      }
+    }
+  ],
+  "uniqueShapes": 102,
+  "poses": [
+    "idle",
+    "stride",
+    "sit",
+    "read",
+    "wave",
+    "stretch",
+    "draw",
+    "work"
+  ],
+  "frames": 510,
+  "hairFits": 120,
+  "vertices": 63647360,
+  "maxDraws": 18,
+  "maxTriangles": 77399,
+  "elapsedMs": 27687.29999999702,
+  "benchmarks": [
+    {
+      "outfit": {},
+      "medianMs": 0.6000000014901161,
+      "draws": 19,
+      "triangles": 24166
+    },
+    {
+      "outfit": {
+        "top": {
+          "id": "edition-rector",
+          "color": "#37314e"
+        },
+        "bottom": {
+          "id": "edition-rally",
+          "color": "#233457"
+        },
+        "hat": {
+          "id": "edition-lynx",
+          "color": "#453064"
+        },
+        "eyewear": {
+          "id": "edition-phoenix",
+          "color": "#852540"
+        }
+      },
+      "medianMs": 0.5,
+      "draws": 18,
+      "triangles": 65863
+    }
+  ]
+}

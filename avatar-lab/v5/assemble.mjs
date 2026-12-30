@@ -1,0 +1,20 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+let s=readFileSync('../v4-lina/preview.mjs','utf8').replaceAll('Lina-v4.glb','Lina-v5.glb').replaceAll('Lina-v4.html','Avatar-v5.html')
+.replace('const [lina,mika]=await Promise.all([load(\'Lina\'),load(\'Mika\')]);',"const [lina,mika,bob]=await Promise.all([load('Lina'),load('Mika'),load('Bob')]);")
+.replace('const options=[lina,mika]',"const bodyParts=Object.keys(lina.parts).filter(k=>!faceParts.includes(k)&&!hairParts.includes(k));const options=[lina,mika,bob]")
+.replace("function apply(){",`function apply(){
+ const sex=+document.querySelector('input[name=sex]:checked').value;
+ const choiceFor=id=>id==='sex'||el(id).value==='auto'?sex:+el(id).value;`)
+.replace("[[faceParts,'face']","[[bodyParts,'sex'],[faceParts,'face']")
+.replace('options[+el(choice).value]','options[choiceFor(choice)]')
+.replace('const canvas=gl.domElement;', "const canvas=gl.domElement;portrait=false;angle=12;")
+.replace("portrait=true;angle=0;el('view').textContent='В полный рост'", "portrait=false;angle=12;el('view').textContent='Портрет'")
+.replace('el(\'controls\').oninput=apply;', "el('controls').oninput=apply;window.onresize=draw;")
+.replace('gl.setPixelRatio(1.5)','gl.setPixelRatio(1.5)')
+.replace('const h=portrait?.833','const h=portrait?.913')
+.replace("document.body.appendChild','document.querySelector(\"main\").appendChild')","document.body.appendChild','document.querySelector(\"main\").appendChild').replace('portrait?.833:2.49','portrait?.913:2.53').replace('portrait?1.902','portrait?1.864')")
+.replace('<script id="Mika"','<script id="Bob" type="application/octet-stream">${read(\'../v4-lina/Lina-v4.glb\').toString(\'base64\')}</script>\n<script id="Mika"')
+const ui=readFileSync('ui.html','utf8')
+s=s.slice(0,s.indexOf('<style>'))+ui+s.slice(s.indexOf('<script id="Lina"'))
+s=s.slice(0,s.indexOf(" for(const [face,hair]"))+readFileSync('checks.txt','utf8')
+writeFileSync('preview.mjs',s)

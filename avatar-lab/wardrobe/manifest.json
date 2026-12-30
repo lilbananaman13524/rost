@@ -1,0 +1,2240 @@
+[
+  {
+    "id": "coast",
+    "style": "Повседневный",
+    "title": "Футболка",
+    "color": "#21857a",
+    "slot": "top",
+    "template": "tee",
+    "hem": 0.864,
+    "sleeve": 1.185,
+    "ease": 1,
+    "collar": "crew",
+    "pocket": "chest",
+    "cuff": 0.021,
+    "folds": 0.8,
+    "stripe": false,
+    "thumbnail": "/avatars/thumb/wear-coast.webp",
+    "exports": [
+      "Mika-coast.glb",
+      "Lina-coast.glb"
+    ]
+  },
+  {
+    "id": "river",
+    "style": "Спортивный",
+    "title": "Лонгслив",
+    "color": "#4367a1",
+    "slot": "top",
+    "template": "long",
+    "hem": 0.862,
+    "sleeve": 0.827,
+    "ease": 0.98,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.044,
+    "folds": 0.68,
+    "stripe": true,
+    "thumbnail": "/avatars/thumb/wear-river.webp",
+    "exports": [
+      "Mika-river.glb",
+      "Lina-river.glb"
+    ]
+  },
+  {
+    "id": "maple",
+    "style": "Классический",
+    "title": "Свитер",
+    "color": "#c16543",
+    "slot": "top",
+    "template": "knit",
+    "hem": 0.84,
+    "sleeve": 0.814,
+    "ease": 1.065,
+    "collar": "high",
+    "pocket": "none",
+    "cuff": 0.071,
+    "folds": 1.15,
+    "stripe": false,
+    "thumbnail": "/avatars/thumb/wear-maple.webp",
+    "exports": [
+      "Mika-maple.glb",
+      "Lina-maple.glb"
+    ]
+  },
+  {
+    "id": "mist",
+    "style": "Уличный",
+    "title": "Худи",
+    "color": "#7260a2",
+    "slot": "top",
+    "template": "hoodie",
+    "hem": 0.831,
+    "sleeve": 0.816,
+    "ease": 1.09,
+    "collar": "hood",
+    "pocket": "pouch",
+    "cuff": 0.055,
+    "folds": 1.28,
+    "stripe": false,
+    "thumbnail": "/avatars/thumb/wear-mist.webp",
+    "exports": [
+      "Mika-mist.glb",
+      "Lina-mist.glb"
+    ]
+  },
+  {
+    "id": "trail",
+    "style": "Уличный",
+    "title": "Штаны",
+    "color": "#344660",
+    "slot": "bottom",
+    "template": "pants",
+    "hem": 0.153,
+    "ease": 1,
+    "folds": 1,
+    "cuff": 0.047,
+    "pocket": true,
+    "thumbnail": "/avatars/thumb/wear-trail.webp",
+    "exports": [
+      "Mika-trail.glb",
+      "Lina-trail.glb"
+    ]
+  },
+  {
+    "id": "dune",
+    "style": "Повседневный",
+    "title": "Шорты",
+    "color": "#ad7743",
+    "slot": "bottom",
+    "template": "shorts",
+    "hem": 0.535,
+    "ease": 1.02,
+    "folds": 0.72,
+    "cuff": 0.033,
+    "pocket": true,
+    "thumbnail": "/avatars/thumb/wear-dune.webp",
+    "exports": [
+      "Mika-dune.glb",
+      "Lina-dune.glb"
+    ]
+  },
+  {
+    "id": "cedar",
+    "style": "Повседневный",
+    "title": "Шапка",
+    "color": "#267562",
+    "slot": "hat",
+    "template": "beanie",
+    "rise": 0.29,
+    "band": 0.092,
+    "ribs": 48,
+    "thumbnail": "/avatars/thumb/wear-cedar.webp",
+    "exports": [
+      "Mika-cedar.glb",
+      "Lina-cedar.glb"
+    ]
+  },
+  {
+    "id": "ink",
+    "style": "Классический",
+    "title": "Очки",
+    "color": "#393047",
+    "slot": "eyewear",
+    "template": "frames",
+    "radius": 0.073,
+    "rim": 0.007,
+    "roundness": 0.77,
+    "thumbnail": "/avatars/thumb/wear-ink.webp",
+    "exports": [
+      "Mika-ink.glb",
+      "Lina-ink.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "press",
+    "title": "Стрелки",
+    "style": "Классический",
+    "color": "#515564",
+    "cut": "straight",
+    "trim": "crease",
+    "hem": 0.166,
+    "ease": 0.98,
+    "cuff": 0.019,
+    "pocket": false,
+    "folds": 0.38,
+    "thumbnail": "/avatars/thumb/wear-press.webp",
+    "exports": [
+      "Mika-press.glb",
+      "Lina-press.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "sprinter",
+    "title": "Джоггеры",
+    "style": "Спортивный",
+    "color": "#213959",
+    "cut": "jog",
+    "trim": "stripe",
+    "hem": 0.176,
+    "ease": 1.04,
+    "cuff": 0.086,
+    "pocket": false,
+    "folds": 0.81,
+    "thumbnail": "/avatars/thumb/wear-sprinter.webp",
+    "exports": [
+      "Mika-sprinter.glb",
+      "Lina-sprinter.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "cargo",
+    "title": "Карго",
+    "style": "Уличный",
+    "color": "#64704a",
+    "cut": "barrel",
+    "trim": "cargo",
+    "hem": 0.163,
+    "ease": 1.05,
+    "cuff": 0.053,
+    "pocket": true,
+    "folds": 1.14,
+    "thumbnail": "/avatars/thumb/wear-cargo.webp",
+    "exports": [
+      "Mika-cargo.glb",
+      "Lina-cargo.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "chino",
+    "title": "Чиносы",
+    "style": "Повседневный",
+    "color": "#b28a60",
+    "cut": "taper",
+    "trim": "welt",
+    "hem": 0.193,
+    "ease": 0.963,
+    "cuff": 0.052,
+    "pocket": false,
+    "folds": 0.81,
+    "thumbnail": "/avatars/thumb/wear-chino.webp",
+    "exports": [
+      "Mika-chino.glb",
+      "Lina-chino.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "flares",
+    "title": "Клёш",
+    "style": "Классический",
+    "color": "#744158",
+    "cut": "boot",
+    "trim": "crease",
+    "hem": 0.143,
+    "ease": 0.965,
+    "cuff": 0.024,
+    "pocket": false,
+    "folds": 0.38,
+    "thumbnail": "/avatars/thumb/wear-flares.webp",
+    "exports": [
+      "Mika-flares.glb",
+      "Lina-flares.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "rally",
+    "title": "Мотобрюки",
+    "style": "Спортивный",
+    "color": "#383340",
+    "cut": "taper",
+    "trim": "kneepad",
+    "hem": 0.161,
+    "ease": 1,
+    "cuff": 0.041,
+    "pocket": false,
+    "folds": 0.81,
+    "thumbnail": "/avatars/thumb/wear-rally.webp",
+    "exports": [
+      "Mika-rally.glb",
+      "Lina-rally.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "canvas",
+    "title": "Плотник",
+    "style": "Повседневный",
+    "color": "#a16a49",
+    "cut": "straight",
+    "trim": "tool",
+    "hem": 0.156,
+    "ease": 1.015,
+    "cuff": 0.068,
+    "pocket": true,
+    "folds": 0.81,
+    "thumbnail": "/avatars/thumb/wear-canvas.webp",
+    "exports": [
+      "Mika-canvas.glb",
+      "Lina-canvas.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "wide",
+    "title": "Палаццо",
+    "style": "Классический",
+    "color": "#466374",
+    "cut": "wide",
+    "trim": "panel",
+    "hem": 0.148,
+    "ease": 1.025,
+    "cuff": 0.016,
+    "pocket": false,
+    "folds": 0.38,
+    "thumbnail": "/avatars/thumb/wear-wide.webp",
+    "exports": [
+      "Mika-wide.glb",
+      "Lina-wide.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "park",
+    "title": "Скейтеры",
+    "style": "Уличный",
+    "color": "#565282",
+    "cut": "barrel",
+    "trim": "straps",
+    "hem": 0.182,
+    "ease": 1.045,
+    "cuff": 0.021,
+    "pocket": false,
+    "folds": 1.14,
+    "thumbnail": "/avatars/thumb/wear-park.webp",
+    "exports": [
+      "Mika-park.glb",
+      "Lina-park.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "pace",
+    "title": "Спринт",
+    "style": "Спортивный",
+    "color": "#2c726c",
+    "cut": "taper",
+    "trim": "chevron",
+    "hem": 0.196,
+    "ease": 0.96,
+    "cuff": 0.066,
+    "pocket": false,
+    "folds": 0.81,
+    "thumbnail": "/avatars/thumb/wear-pace.webp",
+    "exports": [
+      "Mika-pace.glb",
+      "Lina-pace.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "deck",
+    "title": "Морские",
+    "style": "Повседневный",
+    "color": "#44658b",
+    "cut": "boot",
+    "trim": "studs",
+    "hem": 0.187,
+    "ease": 1,
+    "cuff": 0.073,
+    "pocket": true,
+    "folds": 0.81,
+    "thumbnail": "/avatars/thumb/wear-deck.webp",
+    "exports": [
+      "Mika-deck.glb",
+      "Lina-deck.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "hike",
+    "title": "Треккинг",
+    "style": "Спортивный",
+    "color": "#956446",
+    "cut": "jog",
+    "trim": "zip",
+    "hem": 0.154,
+    "ease": 1,
+    "cuff": 0.044,
+    "pocket": true,
+    "folds": 0.81,
+    "thumbnail": "/avatars/thumb/wear-hike.webp",
+    "exports": [
+      "Mika-hike.glb",
+      "Lina-hike.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "metro",
+    "title": "Складки",
+    "style": "Классический",
+    "color": "#665147",
+    "cut": "pleat",
+    "trim": "belt",
+    "hem": 0.18,
+    "ease": 1,
+    "cuff": 0.036,
+    "pocket": false,
+    "folds": 0.38,
+    "thumbnail": "/avatars/thumb/wear-metro.webp",
+    "exports": [
+      "Mika-metro.glb",
+      "Lina-metro.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "remix",
+    "title": "Пэчворк",
+    "style": "Уличный",
+    "color": "#445377",
+    "cut": "wide",
+    "trim": "patch",
+    "hem": 0.146,
+    "ease": 1.015,
+    "cuff": 0.08,
+    "pocket": false,
+    "folds": 1.14,
+    "thumbnail": "/avatars/thumb/wear-remix.webp",
+    "exports": [
+      "Mika-remix.glb",
+      "Lina-remix.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "shorts",
+    "id": "race",
+    "title": "Беговые",
+    "style": "Спортивный",
+    "color": "#b13e4e",
+    "cut": "vent",
+    "trim": "piping",
+    "hem": 0.58,
+    "ease": 1,
+    "cuff": 0.016,
+    "pocket": false,
+    "folds": 0.81,
+    "thumbnail": "/avatars/thumb/wear-race.webp",
+    "exports": [
+      "Mika-race.glb",
+      "Lina-race.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "shorts",
+    "id": "bermuda",
+    "title": "Бермуды",
+    "style": "Классический",
+    "color": "#42577c",
+    "cut": "straight",
+    "trim": "crease",
+    "hem": 0.47,
+    "ease": 0.997,
+    "cuff": 0.058,
+    "pocket": false,
+    "folds": 0.38,
+    "thumbnail": "/avatars/thumb/wear-bermuda.webp",
+    "exports": [
+      "Mika-bermuda.glb",
+      "Lina-bermuda.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "shorts",
+    "id": "beach",
+    "title": "Пляжные",
+    "style": "Повседневный",
+    "color": "#208888",
+    "cut": "wide",
+    "trim": "lace",
+    "hem": 0.51,
+    "ease": 0.99,
+    "cuff": 0.027,
+    "pocket": false,
+    "folds": 0.81,
+    "thumbnail": "/avatars/thumb/wear-beach.webp",
+    "exports": [
+      "Mika-beach.glb",
+      "Lina-beach.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "shorts",
+    "id": "court",
+    "title": "Баскетбол",
+    "style": "Спортивный",
+    "color": "#634391",
+    "cut": "vent",
+    "trim": "double",
+    "hem": 0.444,
+    "ease": 1.025,
+    "cuff": 0.056,
+    "pocket": false,
+    "folds": 0.81,
+    "thumbnail": "/avatars/thumb/wear-court.webp",
+    "exports": [
+      "Mika-court.glb",
+      "Lina-court.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "shorts",
+    "id": "safari",
+    "title": "Сафари",
+    "style": "Уличный",
+    "color": "#80744c",
+    "cut": "straight",
+    "trim": "cargo",
+    "hem": 0.504,
+    "ease": 1.055,
+    "cuff": 0.046,
+    "pocket": true,
+    "folds": 1.14,
+    "thumbnail": "/avatars/thumb/wear-safari.webp",
+    "exports": [
+      "Mika-safari.glb",
+      "Lina-safari.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "shorts",
+    "id": "sail",
+    "title": "Парус",
+    "style": "Классический",
+    "color": "#92574b",
+    "cut": "pleat",
+    "trim": "studs",
+    "hem": 0.551,
+    "ease": 1,
+    "cuff": 0.024,
+    "pocket": false,
+    "folds": 0.38,
+    "thumbnail": "/avatars/thumb/wear-sail.webp",
+    "exports": [
+      "Mika-sail.glb",
+      "Lina-sail.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "shorts",
+    "id": "block",
+    "title": "Байк",
+    "style": "Уличный",
+    "color": "#393e56",
+    "cut": "taper",
+    "trim": "panel",
+    "hem": 0.464,
+    "ease": 0.966,
+    "cuff": 0.047,
+    "pocket": false,
+    "folds": 1.14,
+    "thumbnail": "/avatars/thumb/wear-block.webp",
+    "exports": [
+      "Mika-block.glb",
+      "Lina-block.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "polo",
+    "title": "Поло",
+    "style": "Классический",
+    "color": "#35598a",
+    "hem": 0.853,
+    "sleeve": 1.168,
+    "ease": 1,
+    "collar": "polo",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "henley",
+    "thumbnail": "/avatars/thumb/wear-polo.webp",
+    "exports": [
+      "Mika-polo.glb",
+      "Lina-polo.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "track",
+    "title": "Реглан",
+    "style": "Спортивный",
+    "color": "#bd4742",
+    "hem": 0.853,
+    "sleeve": 1.14,
+    "ease": 1,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "detail": "raglan",
+    "thumbnail": "/avatars/thumb/wear-track.webp",
+    "exports": [
+      "Mika-track.glb",
+      "Lina-track.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "box",
+    "title": "Оверсайз",
+    "style": "Уличный",
+    "color": "#534488",
+    "hem": 0.813,
+    "sleeve": 1.076,
+    "ease": 1.105,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "drape": "box",
+    "detail": "bibPocket",
+    "thumbnail": "/avatars/thumb/wear-box.webp",
+    "exports": [
+      "Mika-box.glb",
+      "Lina-box.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "vneck",
+    "title": "Вырез V",
+    "style": "Классический",
+    "color": "#8c4654",
+    "hem": 0.853,
+    "sleeve": 1.19,
+    "ease": 0.982,
+    "collar": "v",
+    "pocket": "none",
+    "cuff": 0.014,
+    "folds": 0.76,
+    "stripe": false,
+    "thumbnail": "/avatars/thumb/wear-vneck.webp",
+    "exports": [
+      "Mika-vneck.glb",
+      "Lina-vneck.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "goal",
+    "title": "Джерси",
+    "style": "Спортивный",
+    "color": "#306354",
+    "hem": 0.853,
+    "sleeve": 1.13,
+    "ease": 1,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.052,
+    "folds": 0.76,
+    "stripe": false,
+    "detail": "chevron",
+    "front": "lace",
+    "thumbnail": "/avatars/thumb/wear-goal.webp",
+    "exports": [
+      "Mika-goal.glb",
+      "Lina-goal.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "arc",
+    "title": "Дуга",
+    "style": "Повседневный",
+    "color": "#a56349",
+    "hem": 0.853,
+    "sleeve": 1.204,
+    "ease": 1,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "drape": "curve",
+    "front": "henley",
+    "thumbnail": "/avatars/thumb/wear-arc.webp",
+    "exports": [
+      "Mika-arc.glb",
+      "Lina-arc.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "varsity",
+    "title": "Колледж",
+    "style": "Уличный",
+    "color": "#405278",
+    "hem": 0.853,
+    "sleeve": 1.101,
+    "ease": 1,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.062,
+    "folds": 0.76,
+    "stripe": false,
+    "detail": "varsity",
+    "drape": "split",
+    "thumbnail": "/avatars/thumb/wear-varsity.webp",
+    "exports": [
+      "Mika-varsity.glb",
+      "Lina-varsity.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "skipper",
+    "title": "Матроска",
+    "style": "Повседневный",
+    "color": "#266c87",
+    "hem": 0.853,
+    "sleeve": 1.156,
+    "ease": 1,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "detail": "sailor",
+    "thumbnail": "/avatars/thumb/wear-skipper.webp",
+    "exports": [
+      "Mika-skipper.glb",
+      "Lina-skipper.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "tour",
+    "title": "Велоспорт",
+    "style": "Спортивный",
+    "color": "#308278",
+    "hem": 0.853,
+    "sleeve": 1.19,
+    "ease": 1,
+    "collar": "stand",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "quarter",
+    "detail": "sash",
+    "drape": "tail",
+    "thumbnail": "/avatars/thumb/wear-tour.webp",
+    "exports": [
+      "Mika-tour.glb",
+      "Lina-tour.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "long",
+    "id": "mariner",
+    "title": "Морской",
+    "style": "Повседневный",
+    "color": "#335176",
+    "hem": 0.853,
+    "sleeve": 0.818,
+    "ease": 1,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "detail": "twin",
+    "thumbnail": "/avatars/thumb/wear-mariner.webp",
+    "exports": [
+      "Mika-mariner.glb",
+      "Lina-mariner.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "long",
+    "id": "henley",
+    "title": "Хенли",
+    "style": "Классический",
+    "color": "#9f5939",
+    "hem": 0.853,
+    "sleeve": 0.818,
+    "ease": 1,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.068,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "henley",
+    "detail": "elbow",
+    "thumbnail": "/avatars/thumb/wear-henley.webp",
+    "exports": [
+      "Mika-henley.glb",
+      "Lina-henley.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "long",
+    "id": "cross",
+    "title": "Кросс",
+    "style": "Спортивный",
+    "color": "#247566",
+    "hem": 0.853,
+    "sleeve": 0.818,
+    "ease": 1,
+    "collar": "stand",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "quarter",
+    "detail": "piping",
+    "thumbnail": "/avatars/thumb/wear-cross.webp",
+    "exports": [
+      "Mika-cross.glb",
+      "Lina-cross.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "long",
+    "id": "layer",
+    "title": "Двойной",
+    "style": "Уличный",
+    "color": "#814b69",
+    "hem": 0.853,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "detail": "varsity",
+    "drape": "box",
+    "thumbnail": "/avatars/thumb/wear-layer.webp",
+    "exports": [
+      "Mika-layer.glb",
+      "Lina-layer.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "alps",
+    "title": "Альпы",
+    "style": "Спортивный",
+    "color": "#355884",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "high",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "quarter",
+    "detail": "chevron",
+    "thumbnail": "/avatars/thumb/wear-alps.webp",
+    "exports": [
+      "Mika-alps.glb",
+      "Lina-alps.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "ivy",
+    "title": "Ромбы",
+    "style": "Классический",
+    "color": "#483159",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "v",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "detail": "argyle",
+    "thumbnail": "/avatars/thumb/wear-ivy.webp",
+    "exports": [
+      "Mika-ivy.glb",
+      "Lina-ivy.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "braid",
+    "title": "Косы",
+    "style": "Повседневный",
+    "color": "#c89052",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "high",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "detail": "cable",
+    "drape": "balloon",
+    "thumbnail": "/avatars/thumb/wear-braid.webp",
+    "exports": [
+      "Mika-braid.glb",
+      "Lina-braid.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "shawl",
+    "title": "Перехлёст",
+    "style": "Классический",
+    "color": "#377064",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "shawl",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "wrap",
+    "thumbnail": "/avatars/thumb/wear-shawl.webp",
+    "exports": [
+      "Mika-shawl.glb",
+      "Lina-shawl.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "zipper",
+    "title": "Олимпийка",
+    "style": "Спортивный",
+    "color": "#295478",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "stand",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "zip",
+    "detail": "raglan",
+    "thumbnail": "/avatars/thumb/wear-zipper.webp",
+    "exports": [
+      "Mika-zipper.glb",
+      "Lina-zipper.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "duffle",
+    "title": "Дафл",
+    "style": "Уличный",
+    "color": "#805146",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.09,
+    "collar": "high",
+    "pocket": "pouch",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "toggle",
+    "thumbnail": "/avatars/thumb/wear-duffle.webp",
+    "exports": [
+      "Mika-duffle.glb",
+      "Lina-duffle.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "cardigan",
+    "title": "Кардиган",
+    "style": "Классический",
+    "color": "#7f4352",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "v",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "buttons",
+    "detail": "twin",
+    "thumbnail": "/avatars/thumb/wear-cardigan.webp",
+    "exports": [
+      "Mika-cardigan.glb",
+      "Lina-cardigan.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "cocoon",
+    "title": "Кокон",
+    "style": "Повседневный",
+    "color": "#976797",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "stand",
+    "pocket": "none",
+    "cuff": 0.102,
+    "folds": 1.1,
+    "stripe": false,
+    "drape": "balloon",
+    "detail": "pleats",
+    "thumbnail": "/avatars/thumb/wear-cocoon.webp",
+    "exports": [
+      "Mika-cocoon.glb",
+      "Lina-cocoon.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "ridge",
+    "title": "Стёжка",
+    "style": "Уличный",
+    "color": "#306363",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "high",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "detail": "quilt",
+    "drape": "box",
+    "thumbnail": "/avatars/thumb/wear-ridge.webp",
+    "exports": [
+      "Mika-ridge.glb",
+      "Lina-ridge.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "fjord",
+    "title": "Фьорд",
+    "style": "Повседневный",
+    "color": "#3d5492",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "detail": "yoke",
+    "drape": "bell",
+    "thumbnail": "/avatars/thumb/wear-fjord.webp",
+    "exports": [
+      "Mika-fjord.glb",
+      "Lina-fjord.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "campus",
+    "title": "Университет",
+    "style": "Спортивный",
+    "color": "#883d43",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "v",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": true,
+    "detail": "varsity",
+    "thumbnail": "/avatars/thumb/wear-campus.webp",
+    "exports": [
+      "Mika-campus.glb",
+      "Lina-campus.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "storm",
+    "title": "Анорак",
+    "style": "Уличный",
+    "color": "#344661",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "stand",
+    "pocket": "pouch",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "bib",
+    "detail": "utility",
+    "thumbnail": "/avatars/thumb/wear-storm.webp",
+    "exports": [
+      "Mika-storm.glb",
+      "Lina-storm.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "reed",
+    "title": "Рубчик",
+    "style": "Классический",
+    "color": "#a57859",
+    "hem": 0.827,
+    "sleeve": 0.842,
+    "ease": 1,
+    "collar": "high",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "detail": "rib",
+    "thumbnail": "/avatars/thumb/wear-reed.webp",
+    "exports": [
+      "Mika-reed.glb",
+      "Lina-reed.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "snow",
+    "title": "Снежинка",
+    "style": "Спортивный",
+    "color": "#36778d",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "stand",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "detail": "stars",
+    "front": "lace",
+    "thumbnail": "/avatars/thumb/wear-snow.webp",
+    "exports": [
+      "Mika-snow.glb",
+      "Lina-snow.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "hoodie",
+    "id": "rush",
+    "title": "На молнии",
+    "style": "Спортивный",
+    "color": "#325575",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "hood",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "zip",
+    "detail": "piping",
+    "thumbnail": "/avatars/thumb/wear-rush.webp",
+    "exports": [
+      "Mika-rush.glb",
+      "Lina-rush.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "hoodie",
+    "id": "cloud",
+    "title": "Облако",
+    "style": "Повседневный",
+    "color": "#b65e62",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.1,
+    "collar": "hood",
+    "pocket": "none",
+    "cuff": 0.087,
+    "folds": 1.1,
+    "stripe": false,
+    "drape": "balloon",
+    "detail": "raglan",
+    "thumbnail": "/avatars/thumb/wear-cloud.webp",
+    "exports": [
+      "Mika-cloud.glb",
+      "Lina-cloud.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "hoodie",
+    "id": "dock",
+    "title": "Порт",
+    "style": "Уличный",
+    "color": "#296755",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "hood",
+    "pocket": "pouch",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "bib",
+    "detail": "utility",
+    "drape": "box",
+    "thumbnail": "/avatars/thumb/wear-dock.webp",
+    "exports": [
+      "Mika-dock.glb",
+      "Lina-dock.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "hoodie",
+    "id": "academy",
+    "title": "Академия",
+    "style": "Классический",
+    "color": "#813e47",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.03,
+    "collar": "hood",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "toggle",
+    "detail": "elbow",
+    "thumbnail": "/avatars/thumb/wear-academy.webp",
+    "exports": [
+      "Mika-academy.glb",
+      "Lina-academy.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "hoodie",
+    "id": "relay",
+    "title": "Эстафета",
+    "style": "Спортивный",
+    "color": "#5a4784",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "hood",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "detail": "sash",
+    "front": "quarter",
+    "drape": "tail",
+    "thumbnail": "/avatars/thumb/wear-relay.webp",
+    "exports": [
+      "Mika-relay.glb",
+      "Lina-relay.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "hoodie",
+    "id": "street",
+    "title": "Квартал",
+    "style": "Уличный",
+    "color": "#405477",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "hood",
+    "pocket": "pouch",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "lace",
+    "detail": "varsity",
+    "drape": "split",
+    "thumbnail": "/avatars/thumb/wear-street.webp",
+    "exports": [
+      "Mika-street.glb",
+      "Lina-street.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "shirt",
+    "id": "oxford",
+    "title": "Оксфорд",
+    "style": "Классический",
+    "color": "#6a8fbe",
+    "hem": 0.853,
+    "sleeve": 0.818,
+    "ease": 1,
+    "collar": "point",
+    "pocket": "chest",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "buttons",
+    "drape": "curve",
+    "thumbnail": "/avatars/thumb/wear-oxford.webp",
+    "exports": [
+      "Mika-oxford.glb",
+      "Lina-oxford.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "shirt",
+    "id": "flannel",
+    "title": "Фланель",
+    "style": "Уличный",
+    "color": "#974242",
+    "hem": 0.853,
+    "sleeve": 0.818,
+    "ease": 1.073,
+    "collar": "point",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "buttons",
+    "detail": "check",
+    "drape": "box",
+    "thumbnail": "/avatars/thumb/wear-flannel.webp",
+    "exports": [
+      "Mika-flannel.glb",
+      "Lina-flannel.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "shirt",
+    "id": "bow",
+    "title": "Бабочка",
+    "style": "Классический",
+    "color": "#bb916f",
+    "hem": 0.853,
+    "sleeve": 0.818,
+    "ease": 1,
+    "collar": "point",
+    "pocket": "none",
+    "cuff": 0.074,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "buttons",
+    "detail": "bow",
+    "thumbnail": "/avatars/thumb/wear-bow.webp",
+    "exports": [
+      "Mika-bow.glb",
+      "Lina-bow.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "shirt",
+    "id": "resort",
+    "title": "Курорт",
+    "style": "Повседневный",
+    "color": "#367866",
+    "hem": 0.853,
+    "sleeve": 1.142,
+    "ease": 1,
+    "collar": "polo",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "buttons",
+    "detail": "pleats",
+    "thumbnail": "/avatars/thumb/wear-resort.webp",
+    "exports": [
+      "Mika-resort.glb",
+      "Lina-resort.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "shirt",
+    "id": "field",
+    "title": "Походная",
+    "style": "Спортивный",
+    "color": "#746544",
+    "hem": 0.853,
+    "sleeve": 1.024,
+    "ease": 1,
+    "collar": "stand",
+    "pocket": "none",
+    "cuff": 0.075,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "buttons",
+    "detail": "utility",
+    "thumbnail": "/avatars/thumb/wear-field.webp",
+    "exports": [
+      "Mika-field.glb",
+      "Lina-field.glb"
+    ]
+  },
+  {
+    "id": "summit",
+    "title": "Помпон",
+    "color": "#b33e58",
+    "style": "Спортивный",
+    "slot": "hat",
+    "template": "pom",
+    "rise": 0.254,
+    "band": 0.075,
+    "ribs": 32,
+    "thumbnail": "/avatars/thumb/wear-summit.webp",
+    "exports": [
+      "Mika-summit.glb",
+      "Lina-summit.glb"
+    ]
+  },
+  {
+    "id": "pitch",
+    "title": "Кепка",
+    "color": "#4566a3",
+    "style": "Спортивный",
+    "slot": "hat",
+    "template": "cap",
+    "rise": 0.252,
+    "band": 0.036,
+    "ribs": 6,
+    "thumbnail": "/avatars/thumb/wear-pitch.webp",
+    "exports": [
+      "Mika-pitch.glb",
+      "Lina-pitch.glb"
+    ]
+  },
+  {
+    "id": "delta",
+    "title": "Панама",
+    "color": "#9e7246",
+    "style": "Уличный",
+    "slot": "hat",
+    "template": "bucket",
+    "rise": 0.236,
+    "band": 0.046,
+    "ribs": 12,
+    "thumbnail": "/avatars/thumb/wear-delta.webp",
+    "exports": [
+      "Mika-delta.glb",
+      "Lina-delta.glb"
+    ]
+  },
+  {
+    "id": "artist",
+    "title": "Берет",
+    "color": "#9a4554",
+    "style": "Классический",
+    "slot": "hat",
+    "template": "beret",
+    "rise": 0.27,
+    "band": 0.044,
+    "ribs": 16,
+    "thumbnail": "/avatars/thumb/wear-artist.webp",
+    "exports": [
+      "Mika-artist.glb",
+      "Lina-artist.glb"
+    ]
+  },
+  {
+    "id": "orbit",
+    "title": "Круглые",
+    "color": "#965b36",
+    "style": "Повседневный",
+    "slot": "eyewear",
+    "template": "round",
+    "radius": 0.062,
+    "rim": 0.005,
+    "roundness": 1,
+    "thumbnail": "/avatars/thumb/wear-orbit.webp",
+    "exports": [
+      "Mika-orbit.glb",
+      "Lina-orbit.glb"
+    ]
+  },
+  {
+    "id": "pilot",
+    "title": "Авиаторы",
+    "color": "#a77836",
+    "style": "Классический",
+    "slot": "eyewear",
+    "template": "pilot",
+    "radius": 0.076,
+    "rim": 0.0045,
+    "roundness": 0.85,
+    "thumbnail": "/avatars/thumb/wear-pilot.webp",
+    "exports": [
+      "Mika-pilot.glb",
+      "Lina-pilot.glb"
+    ]
+  },
+  {
+    "id": "iris",
+    "title": "Лисички",
+    "color": "#932344",
+    "style": "Уличный",
+    "slot": "eyewear",
+    "template": "cat",
+    "radius": 0.074,
+    "rim": 0.009,
+    "roundness": 0.69,
+    "thumbnail": "/avatars/thumb/wear-iris.webp",
+    "exports": [
+      "Mika-iris.glb",
+      "Lina-iris.glb"
+    ]
+  },
+  {
+    "id": "velocity",
+    "title": "Вираж",
+    "color": "#284966",
+    "style": "Спортивный",
+    "slot": "eyewear",
+    "template": "sport",
+    "radius": 0.075,
+    "rim": 0.009,
+    "roundness": 0.52,
+    "thumbnail": "/avatars/thumb/wear-velocity.webp",
+    "exports": [
+      "Mika-velocity.glb",
+      "Lina-velocity.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "edition-pace",
+    "title": "Темп",
+    "style": "Спортивный",
+    "color": "#144b56",
+    "hem": 0.853,
+    "sleeve": 1.215,
+    "ease": 1,
+    "collar": "v",
+    "pocket": "none",
+    "cuff": 0.026,
+    "folds": 0.76,
+    "stripe": false,
+    "detail": "piping",
+    "drape": "split",
+    "unlock": {
+      "stat": 0,
+      "level": 2
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-pace.webp",
+    "exports": [
+      "Mika-edition-pace.glb",
+      "Lina-edition-pace.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "edition-sunprint",
+    "title": "Гелиос",
+    "style": "Уличный",
+    "color": "#773451",
+    "hem": 0.853,
+    "sleeve": 1.117,
+    "ease": 1.067,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.054,
+    "folds": 0.76,
+    "stripe": false,
+    "drape": "box",
+    "unlock": {
+      "stat": 1,
+      "level": 3
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-sunprint.webp",
+    "exports": [
+      "Mika-edition-sunprint.glb",
+      "Lina-edition-sunprint.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "tee",
+    "id": "edition-riviera",
+    "title": "Ривьера",
+    "style": "Классический",
+    "color": "#244675",
+    "hem": 0.853,
+    "sleeve": 1.148,
+    "ease": 1,
+    "collar": "polo",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "henley",
+    "drape": "tail",
+    "detail": "piping",
+    "unlock": {
+      "stat": 4,
+      "level": 7
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-riviera.webp",
+    "exports": [
+      "Mika-edition-riviera.glb",
+      "Lina-edition-riviera.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "long",
+    "id": "edition-watchman",
+    "title": "Вахта",
+    "style": "Повседневный",
+    "color": "#385c72",
+    "hem": 0.853,
+    "sleeve": 0.89,
+    "ease": 1,
+    "collar": "stand",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "detail": "elbow",
+    "drape": "curve",
+    "unlock": {
+      "stat": 5,
+      "level": 2
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-watchman.webp",
+    "exports": [
+      "Mika-edition-watchman.glb",
+      "Lina-edition-watchman.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "long",
+    "id": "edition-slalom",
+    "title": "Слалом",
+    "style": "Спортивный",
+    "color": "#833448",
+    "hem": 0.853,
+    "sleeve": 0.818,
+    "ease": 0.99,
+    "collar": "high",
+    "pocket": "none",
+    "cuff": 0.067,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "quarter",
+    "detail": "piping",
+    "unlock": {
+      "stat": 0,
+      "level": 7
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-slalom.webp",
+    "exports": [
+      "Mika-edition-slalom.glb",
+      "Lina-edition-slalom.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "long",
+    "id": "edition-sonar",
+    "title": "Сонар",
+    "style": "Уличный",
+    "color": "#193847",
+    "hem": 0.853,
+    "sleeve": 0.818,
+    "ease": 1.04,
+    "collar": "crew",
+    "pocket": "none",
+    "cuff": 0.074,
+    "folds": 0.76,
+    "stripe": false,
+    "drape": "balloon",
+    "detail": "piping",
+    "unlock": {
+      "stat": 2,
+      "level": 8
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-sonar.webp",
+    "exports": [
+      "Mika-edition-sonar.glb",
+      "Lina-edition-sonar.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "edition-scholar",
+    "title": "Стипендиат",
+    "style": "Классический",
+    "color": "#314835",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "v",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "detail": "rib",
+    "drape": "box",
+    "unlock": {
+      "stat": 3,
+      "level": 5
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-scholar.webp",
+    "exports": [
+      "Mika-edition-scholar.glb",
+      "Lina-edition-scholar.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "edition-opera",
+    "title": "Бельканто",
+    "style": "Классический",
+    "color": "#762940",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "shawl",
+    "pocket": "none",
+    "cuff": 0.083,
+    "folds": 1.1,
+    "stripe": false,
+    "drape": "bell",
+    "detail": "cable",
+    "unlock": {
+      "stat": 4,
+      "level": 10
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-opera.webp",
+    "exports": [
+      "Mika-edition-opera.glb",
+      "Lina-edition-opera.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "knit",
+    "id": "edition-borealis",
+    "title": "Полярная ночь",
+    "style": "Повседневный",
+    "color": "#343562",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.085,
+    "collar": "high",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "detail": "rib",
+    "drape": "balloon",
+    "unlock": {
+      "stat": 1,
+      "level": 13
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-borealis.webp",
+    "exports": [
+      "Mika-edition-borealis.glb",
+      "Lina-edition-borealis.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "hoodie",
+    "id": "edition-summit",
+    "title": "Перевал",
+    "style": "Спортивный",
+    "color": "#244c52",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "hood",
+    "pocket": "pouch",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "drape": "curve",
+    "detail": "piping",
+    "unlock": {
+      "stat": 6,
+      "level": 6
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-summit.webp",
+    "exports": [
+      "Mika-edition-summit.glb",
+      "Lina-edition-summit.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "hoodie",
+    "id": "edition-kintsugi",
+    "title": "Кинцуги",
+    "style": "Уличный",
+    "color": "#493569",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.095,
+    "collar": "hood",
+    "pocket": "none",
+    "cuff": 0.06,
+    "folds": 1.1,
+    "stripe": false,
+    "drape": "box",
+    "detail": "elbow",
+    "unlock": {
+      "stat": 1,
+      "level": 9
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-kintsugi.webp",
+    "exports": [
+      "Mika-edition-kintsugi.glb",
+      "Lina-edition-kintsugi.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "hoodie",
+    "id": "edition-orbiter",
+    "title": "Орбиталь",
+    "style": "Уличный",
+    "color": "#243249",
+    "hem": 0.827,
+    "sleeve": 0.818,
+    "ease": 1.06,
+    "collar": "hood",
+    "pocket": "none",
+    "cuff": 0.081,
+    "folds": 1.1,
+    "stripe": false,
+    "front": "zip",
+    "drape": "split",
+    "detail": "quilt",
+    "unlock": {
+      "stat": 2,
+      "level": 12
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-orbiter.webp",
+    "exports": [
+      "Mika-edition-orbiter.glb",
+      "Lina-edition-orbiter.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "shirt",
+    "id": "edition-milonga",
+    "title": "Милонга",
+    "style": "Классический",
+    "color": "#953d32",
+    "hem": 0.853,
+    "sleeve": 1.13,
+    "ease": 1,
+    "collar": "stand",
+    "pocket": "none",
+    "cuff": 0.035,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "buttons",
+    "drape": "curve",
+    "unlock": {
+      "stat": 4,
+      "level": 3
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-milonga.webp",
+    "exports": [
+      "Mika-edition-milonga.glb",
+      "Lina-edition-milonga.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "shirt",
+    "id": "edition-ranger",
+    "title": "Егерь",
+    "style": "Повседневный",
+    "color": "#486253",
+    "hem": 0.853,
+    "sleeve": 1.026,
+    "ease": 1,
+    "collar": "point",
+    "pocket": "none",
+    "cuff": 0.071,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "buttons",
+    "drape": "tail",
+    "unlock": {
+      "stat": 5,
+      "level": 5
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-ranger.webp",
+    "exports": [
+      "Mika-edition-ranger.glb",
+      "Lina-edition-ranger.glb"
+    ]
+  },
+  {
+    "slot": "top",
+    "template": "shirt",
+    "id": "edition-rector",
+    "title": "Ректор",
+    "style": "Классический",
+    "color": "#37314e",
+    "hem": 0.853,
+    "sleeve": 0.818,
+    "ease": 1,
+    "collar": "point",
+    "pocket": "none",
+    "cuff": 0.054,
+    "folds": 0.76,
+    "stripe": false,
+    "front": "buttons",
+    "detail": "pleats",
+    "drape": "split",
+    "unlock": {
+      "stat": 3,
+      "level": 11
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-rector.webp",
+    "exports": [
+      "Mika-edition-rector.glb",
+      "Lina-edition-rector.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "edition-oxford",
+    "title": "Кембридж",
+    "style": "Классический",
+    "color": "#734634",
+    "cut": "boot",
+    "trim": "crease",
+    "hem": 0.158,
+    "ease": 1.015,
+    "cuff": 0.043,
+    "pocket": false,
+    "folds": 0.38,
+    "unlock": {
+      "stat": 3,
+      "level": 2
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-oxford.webp",
+    "exports": [
+      "Mika-edition-oxford.glb",
+      "Lina-edition-oxford.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "edition-trek",
+    "title": "Следопыт",
+    "style": "Повседневный",
+    "color": "#344b40",
+    "cut": "taper",
+    "trim": "cargo",
+    "hem": 0.178,
+    "ease": 1.08,
+    "cuff": 0.065,
+    "pocket": false,
+    "folds": 0.81,
+    "unlock": {
+      "stat": 5,
+      "level": 7
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-trek.webp",
+    "exports": [
+      "Mika-edition-trek.glb",
+      "Lina-edition-trek.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "pants",
+    "id": "edition-rally",
+    "title": "Ралли",
+    "style": "Спортивный",
+    "color": "#233457",
+    "cut": "jog",
+    "trim": "stripe",
+    "hem": 0.159,
+    "ease": 1.065,
+    "cuff": 0.087,
+    "pocket": false,
+    "folds": 0.81,
+    "unlock": {
+      "stat": 0,
+      "level": 11
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-rally.webp",
+    "exports": [
+      "Mika-edition-rally.glb",
+      "Lina-edition-rally.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "shorts",
+    "id": "edition-relay",
+    "title": "Финиш",
+    "style": "Спортивный",
+    "color": "#8d293d",
+    "cut": "vent",
+    "trim": "stripe",
+    "hem": 0.554,
+    "ease": 1.04,
+    "cuff": 0.022,
+    "pocket": false,
+    "folds": 0.81,
+    "unlock": {
+      "stat": 0,
+      "level": 4
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-relay.webp",
+    "exports": [
+      "Mika-edition-relay.glb",
+      "Lina-edition-relay.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "shorts",
+    "id": "edition-marina",
+    "title": "Регата",
+    "style": "Классический",
+    "color": "#285577",
+    "cut": "straight",
+    "trim": "studs",
+    "hem": 0.508,
+    "ease": 1.026,
+    "cuff": 0.041,
+    "pocket": false,
+    "folds": 0.38,
+    "unlock": {
+      "stat": 4,
+      "level": 4
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-marina.webp",
+    "exports": [
+      "Mika-edition-marina.glb",
+      "Lina-edition-marina.glb"
+    ]
+  },
+  {
+    "slot": "bottom",
+    "template": "shorts",
+    "id": "edition-mosaic",
+    "title": "Мозаика",
+    "style": "Уличный",
+    "color": "#553a69",
+    "cut": "wide",
+    "hem": 0.471,
+    "ease": 1.069,
+    "cuff": 0.026,
+    "pocket": false,
+    "folds": 1.14,
+    "unlock": {
+      "stat": 1,
+      "level": 6
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-mosaic.webp",
+    "exports": [
+      "Mika-edition-mosaic.glb",
+      "Lina-edition-mosaic.glb"
+    ]
+  },
+  {
+    "slot": "hat",
+    "template": "cap",
+    "id": "edition-cadet",
+    "title": "Кадет",
+    "style": "Спортивный",
+    "color": "#243853",
+    "rise": 0.241,
+    "band": 0.062,
+    "ribs": 32,
+    "unlock": {
+      "stat": 5,
+      "level": 3
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-cadet.webp",
+    "exports": [
+      "Mika-edition-cadet.glb",
+      "Lina-edition-cadet.glb"
+    ]
+  },
+  {
+    "slot": "hat",
+    "template": "bucket",
+    "id": "edition-poet",
+    "title": "Поэт",
+    "style": "Классический",
+    "color": "#66402e",
+    "rise": 0.253,
+    "band": 0.055,
+    "ribs": 32,
+    "unlock": {
+      "stat": 3,
+      "level": 8
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-poet.webp",
+    "exports": [
+      "Mika-edition-poet.glb",
+      "Lina-edition-poet.glb"
+    ]
+  },
+  {
+    "slot": "hat",
+    "template": "beanie",
+    "id": "edition-lynx",
+    "title": "Рысь",
+    "style": "Уличный",
+    "color": "#453064",
+    "rise": 0.265,
+    "band": 0.067,
+    "ribs": 40,
+    "unlock": {
+      "stat": 6,
+      "level": 15
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-lynx.webp",
+    "exports": [
+      "Mika-edition-lynx.glb",
+      "Lina-edition-lynx.glb"
+    ]
+  },
+  {
+    "slot": "eyewear",
+    "template": "round",
+    "id": "edition-prism",
+    "title": "Призма",
+    "style": "Классический",
+    "color": "#184c4e",
+    "radius": 0.067,
+    "rim": 0.006,
+    "roundness": 1,
+    "unlock": {
+      "stat": 2,
+      "level": 3
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-prism.webp",
+    "exports": [
+      "Mika-edition-prism.glb",
+      "Lina-edition-prism.glb"
+    ]
+  },
+  {
+    "slot": "eyewear",
+    "template": "sport",
+    "id": "edition-vector",
+    "title": "Вектор",
+    "style": "Спортивный",
+    "color": "#253253",
+    "radius": 0.072,
+    "rim": 0.009,
+    "roundness": 0.49,
+    "unlock": {
+      "stat": 2,
+      "level": 5
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-vector.webp",
+    "exports": [
+      "Mika-edition-vector.glb",
+      "Lina-edition-vector.glb"
+    ]
+  },
+  {
+    "slot": "eyewear",
+    "template": "cat",
+    "id": "edition-phoenix",
+    "title": "Феникс",
+    "style": "Уличный",
+    "color": "#852540",
+    "radius": 0.069,
+    "rim": 0.007,
+    "roundness": 0.86,
+    "unlock": {
+      "stat": 6,
+      "level": 10
+    },
+    "thumbnail": "/avatars/thumb/wear-edition-phoenix.webp",
+    "exports": [
+      "Mika-edition-phoenix.glb",
+      "Lina-edition-phoenix.glb"
+    ]
+  }
+]

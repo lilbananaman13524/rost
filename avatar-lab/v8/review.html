@@ -1,0 +1,90 @@
+<!doctype html><meta charset="utf-8" /><link rel="icon" href="data:," />
+<script type="module">
+  import * as T from "three";
+  import { Character } from "/src/avatars/engine.ts";
+  import { library } from "/src/avatars/library.ts";
+  const scene = new T.Scene(),
+    group = new T.Group(),
+    cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
+  scene.add(group);
+  scene.background = new T.Color("#e3ebe5");
+  const gl = new T.WebGLRenderer({
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
+  gl.setSize(300, 300);
+  document.body.append(gl.domElement);
+  gl.toneMapping = T.AgXToneMapping;
+  gl.toneMappingExposure = 1.19;
+  scene.add(new T.HemisphereLight(0xfffaff, 0xffddcb, 1.56));
+  for (const [x, y, z, c, p] of [
+    [-2.2, 3.8, 3.1, 0xffe6d4, 2.1],
+    [2.3, 2.25, 1.7, 0xdbeaff, 0.92],
+    [1.1, 3.5, -1.9, 0xffe8cd, 2.4],
+  ]) {
+    const l = new T.DirectionalLight(c, p);
+    l.position.set(x, y, z);
+    l.target.position.y = 1.55;
+    scene.add(l, l.target);
+  }
+  if(location.search.includes('old')){
+ window.avatarFiles={}
+ for(const name of ['Mika','Lina'])for(const ext of ['glb','json','bin'])window.avatarFiles[name+'.'+ext]='/avatar-lab/v7/assets/'+name+'.'+ext
+ for(let i=0;i<20;i++)window.avatarFiles['hair'+i+'.glb']='/avatar-lab/v7/assets/hair'+i+'.glb'
+ }
+ const actor = new Character(group);
+  window.library = library;
+  window.check = async (f, a) => {
+    await actor.apply(f, a);
+    const limbs = [new T.Group(), new T.Group()];
+    actor.pose(0, 0, limbs, limbs, false);
+    group.traverseVisible((o) => {
+      if (o.isSkinnedMesh) {
+        const geo = o.geometry;
+        for (const k of ["position", "normal", "uv"])
+          if (
+            geo.attributes[k] &&
+            !geo.attributes[k].array.every(Number.isFinite)
+          )
+            throw Error(k);
+      }
+    });
+    gl.render(scene, cam);
+    if (gl.getContext().getError()) throw Error("GL");
+  };
+  window.make = async (female, k, a, angle) => {
+    if(k==='study'||k==='full')gl.setSize(540,540)
+    await actor.apply(female, a);
+    const limbs = [new T.Group(), new T.Group()];
+    actor.pose(0, a.blink || 0, limbs, limbs, false);
+    let [z, h, x, rot] = {
+      detail:[1.855,.29,0,0],full:[1.16,2.52,0,0],study:[1.909,.843,0,0],hair: [1.89, 1.09, 0, 24],
+      eyes: [1.862, 0.189, 0.088, 0],
+      iris: [1.861, 0.157, 0.088, 0],
+      brows: [1.918, 0.21, 0.091, 0],
+      lips: [female?1.693:1.682, 0.21, 0, 0],
+      nose: [1.778, 0.216, 0, 48],
+      face: [1.812, 0.662, 0, 0],
+      dye: [1.95, 0.879, 0, 24],
+      skin: [1.838, 0.79, 0, 10],
+    }[k];
+    if(!location.search.includes('old')&&!['study','full','hair','dye'].includes(k)){ z=1.64+(z-1.64)*.85;x*=.85;h*=.85 }; if(k==='detail'){gl.setSize(540,540)}; const r = ((angle ?? rot) * Math.PI) / 180;
+    cam.position.set(
+      x + 4 * Math.sin(r),
+      z + 0.04,
+      (k === "nose" ? 0.178 : 0) + 4 * Math.cos(r),
+    );
+    cam.lookAt(x, z, k === "nose" ? 0.178 : 0);
+    cam.top = h / 2;
+    cam.bottom = -h / 2;
+    cam.left = -h / 2;
+    cam.right = h / 2;
+    cam.updateProjectionMatrix();
+    gl.render(scene, cam);
+    return gl.domElement.toDataURL("image/webp", 0.93);
+  };
+</script>
+
+
+
+

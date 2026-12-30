@@ -1,0 +1,366 @@
+.avatarStudio .portrait {
+  background: radial-gradient(ellipse at 50% 40%, #fff8e9, #f2e4ce);
+}
+.dark .avatarStudio .portrait {
+  background: radial-gradient(ellipse at 50% 38%, #515950, #24352f);
+}
+.portrait canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline-offset: -4px;
+}
+.portraitStatus {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  background: var(--bg);
+}
+.portraitStatus[role="status"] svg {
+  animation: spin 1s linear infinite;
+}
+.portraitControls,
+.avatarStudio .stage .lookHistory {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  bottom: 18px;
+  gap: 1px;
+  padding: 2px;
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: 0 2px 6px #24372b10;
+}
+.portraitControls {
+  right: 12px;
+}
+.avatarStudio .stage .lookHistory {
+  left: 12px;
+}
+.portraitControls button,
+.avatarStudio .lookHistory button {
+  min-height: 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+.portraitControls button:active {
+  background: var(--tint);
+}
+.avatarStudio .stage .tools {
+  top: 12px;
+}
+.avatarStudio .tools button {
+  background: var(--card);
+  border: none;
+  box-shadow: 0 2px 6px #24372b0c;
+}
+.avatarStudio .drawer,
+.avatarStudio .stage {
+  min-width: 0;
+}
+.editing .avatarStudio,
+.editing .avatarStudio:has(.closet) {
+  grid-template-rows: 46% 54%;
+  grid-template-columns: minmax(0, 1fr);
+}
+.avatarStudio .drawer {
+  scroll-padding-top: 112px;
+}
+.editing .avatarStudio .studioMode {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: 0;
+  padding: 10px 0 6px;
+  border: none;
+  background: var(--card);
+  border-radius: 0;
+}
+.avatarStudio .studioMode button:not([aria-pressed="true"]) {
+  color: var(--sub);
+}
+.editing .avatarStudio :is(.categoryBar, .rack) {
+  position: sticky;
+  top: 52px;
+  z-index: 3;
+  background: var(--card);
+  margin: 0;
+}
+.avatarStudio .features {
+  padding: 6px 2px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 13px,
+    black calc(100% - 13px),
+    transparent
+  );
+}
+.avatarStudio .features button:first-child {
+  margin-left: 10px;
+}
+.avatarStudio .features button:last-child {
+  margin-right: 10px;
+}
+.avatarStudio [data-feature="face"] .variants button {
+  overflow: hidden;
+}
+.avatarStudio [data-feature="face"] .variants img {
+  transform: scale(1.3);
+  transform-origin: 50% 46%;
+}
+.avatarStudio .closet .dyes:has(button:nth-child(13)) {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 9px;
+}
+.avatarStudio .dyes button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4px var(--edge);
+}
+.avatarStudio .dyes button {
+  border: 1px solid #0002;
+}
+.avatarStudio .editionBadge {
+  color: var(--fg);
+}
+
+.avatarStudio .features button {
+  font-size: 13px;
+  padding: 7px 12px;
+  min-height: 36px;
+}
+.avatarStudio .categoryBar > button {
+  color: var(--sub);
+  min-height: 38px;
+}
+.avatarStudio .categoryBar > button[aria-expanded="true"] {
+  background: var(--tint);
+}
+.featureMenu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin: 6px 0 10px;
+}
+.featureMenu button {
+  font-size: 13px;
+  padding: 6px;
+  min-height: 37px;
+}
+.avatarStudio .variants {
+  grid-template-columns: repeat(auto-fill, minmax(min(17%, 82px), 1fr));
+  gap: 10px;
+}
+.avatarStudio .tones {
+  grid-template-columns: repeat(auto-fill, minmax(39px, 1fr));
+  gap: 12px;
+}
+.avatarStudio .tones button {
+  max-width: 48px;
+}
+.avatarStudio .variantBox {
+  padding-inline: 6px;
+}
+.avatarStudio .variantBox .row {
+  gap: 8px;
+  font-size: 14px;
+}
+.avatarStudio .variants button,
+.avatarStudio .pieces button {
+  position: relative;
+  scroll-margin-top: 0;
+}
+.chosenMark {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  border-radius: 50%;
+  color: white;
+  box-shadow: 0 0 0 1px var(--card);
+  pointer-events: none;
+}
+.chosenMark svg {
+  stroke-width: 3;
+}
+.tones .chosenMark {
+  inset: 0;
+  margin: auto;
+  background: #18282070;
+  box-shadow: none;
+}
+.avatarStudio .clearLook {
+  background: transparent;
+  color: var(--sub);
+  font-size: 13px;
+  min-height: 36px;
+  margin: 12px auto;
+  padding: 4px 12px;
+  border: 0;
+}
+.avatarStudio .clearLook:disabled {
+  opacity: 0.55;
+}
+.avatarStudio .pieces button img {
+  transition: transform 0.18s ease;
+}
+@media (hover: hover) {
+  .avatarStudio .pieces button:hover img {
+    transform: scale(1.035);
+  }
+  .avatarStudio .variants button:hover {
+    transform: translateY(-2px);
+  }
+}
+.avatarStudio .rack {
+  margin-bottom: 4px;
+}
+.wearSettings {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  margin: 10px 0 8px;
+  min-height: 32px;
+}
+.wearSettings b {
+  margin-right: auto;
+  line-height: 1.25;
+}
+.wearSettings button.removeLayer {
+  padding: 4px;
+  width: 32px;
+  flex-shrink: 0;
+  border: 0;
+}
+.wearSettings button {
+  font-size: 12px;
+  padding: 6px 10px;
+  min-height: 32px;
+}
+.fabricOptions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0;
+}
+.fabricOptions button {
+  flex-direction: column;
+  font-size: clamp(10px, 2.7vw, 12px);
+  padding: 6px 2px;
+  gap: 3px;
+}
+.fabricOptions i {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.fabricOptions i.original {
+  background-image: linear-gradient(135deg, #fff3, transparent 50%, #0003);
+}
+.fabricOptions i.satin {
+  background-image: linear-gradient(
+    130deg,
+    #0002,
+    #fff8 40%,
+    transparent 64%,
+    #0003
+  );
+}
+.fabricOptions i.gloss {
+  background-image: radial-gradient(
+    ellipse at 35% 27%,
+    #fff 4%,
+    #fff6 18%,
+    transparent 36%,
+    #0003 80%
+  );
+}
+@media (max-width: 365px) {
+  .avatarStudio .drawer {
+    padding-inline: 10px;
+  }
+  .avatarStudio .rack button {
+    flex-basis: 10%;
+    min-width: 0;
+  }
+  .avatarStudio .rack svg {
+    max-width: 23px;
+  }
+  .avatarStudio .categoryBar > button {
+    width: 26px;
+  }
+  .avatarStudio .tools button {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+@media (min-width: 850px), (max-height: 520px) and (orientation: landscape) {
+  .editing .shell:has(.avatarStudio) {
+    max-width: 1200px;
+    padding: 0 clamp(10px, 2vw, 24px) 18px;
+  }
+  .editing .avatarStudio,
+  .editing .avatarStudio:has(.closet) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .editing .avatarStudio .drawer {
+    margin: 0;
+    border-radius: 24px;
+  }
+  .editing .avatarStudio .portrait {
+    border-radius: 24px;
+  }
+  .editing .avatarStudio .studioMode button {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .editing .avatarStudio :is(.categoryBar, .rack) {
+    top: 56px;
+  }
+  .editing .avatarStudio .variants:not(.tones) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .editing .shell:has(.avatarStudio) .editorTop {
+    padding-inline: 0;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .editing .shell:has(.avatarStudio) {
+    padding: 0 4px 4px;
+  }
+  .editing .avatarStudio,
+  .editing .avatarStudio:has(.closet) {
+    gap: 4px;
+    grid-template-columns: 44fr 56fr;
+  }
+  .editing .avatarStudio .drawer {
+    padding-inline: 8px;
+  }
+  .editing .avatarStudio .studioMode button {
+    font-size: 12px;
+  }
+  .editing .avatarStudio .studioMode svg {
+    display: none;
+  }
+  .editing .avatarStudio .rack button {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" preserveAspectRatio="none">
+<defs>
+<path id="pine" d="M0 0l-10 26 5-2-12 24 8-3-15 28 20-4v12h8V69l20 4L9 45l8 3L5 24l5 2Z"/>
+<g id="wood"><use href="#pine" transform="translate(30 22) scale(.8)"/><use href="#pine" x="59"/><use href="#pine" transform="translate(82 38) scale(.6)"/></g>
+</defs>
+<circle fill="#f3c07d" cx="825" cy="106" r="52"/>
+<path fill="#e1e8cc" d="M0 8Q120 97 195 76T363 90T547 121L739 87Q788 79 934 120L1200 0V220H0Z"/>
+<path fill="#c6d9bb" d="M0 55Q162 39 322 121T598 143Q776 88 827 105T1066 74L1200 22V220H0Z"/>
+<g fill="#98b9a2"><use href="#wood" x="180" y="61"/><use href="#wood" x="978" y="33"/><path d="M0 55Q196 101 339 154T685 167Q924 141 1036 85T1200 59V220H0Z"/></g>
+<g fill="#638e79"><use href="#wood" x="43" y="30"/><use href="#wood" x="282" y="107"/><use href="#wood" x="863" y="99"/><use href="#wood" x="1100" y="19"/><path d="M0 80Q137 93 305 163T683 191Q845 153 962 147T1200 65V220H0Z"/></g>
+<path fill="#386752" d="M0 127Q160 146 360 220H0ZM1200 126Q1127 179 797 220H1200Z"/>
+<path stroke="#748d77" stroke-width="3" stroke-linecap="round" fill="none" d="M412 48q8-1 14 6 5-9 13-9m22-18q6 0 10 5 4-6 10-6"/>
+</svg>

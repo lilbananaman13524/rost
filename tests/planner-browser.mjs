@@ -1,0 +1,164 @@
+import { chromium } from "playwright-core";
+import { preview } from "vite";
+import assert from "node:assert/strict";
+process.env.AI_API_KEY = "";
+const server = await preview({
+  preview: { host: "127.0.0.1", port: 4296, strictPort: true },
+});
+const browser = await chromium.launch({
+  channel: "chrome",
+  args: ["--enable-unsafe-swiftshader"],
+});
+let p;
+try {
+  p = await browser.newPage({
+    isMobile: true,
+    hasTouch: true,
+    viewport: { width: 320, height: 680 },
+  });
+  p.on("dialog", (d) => d.accept());
+  p.on("pageerror", (e) => {
+    console.log(e);
+    process.exitCode = 1;
+  });
+  p.setDefaultTimeout(11000);
+  const click = (t) => p.getByText(t, { exact: true }).first().click();
+  await p.goto("http://127.0.0.1:4296");
+  for (const t of ["Мужской", "Выбрать комнату", "Войти в мир", "Задачи"])
+    await click(t);
+  const shot = async (n) => {
+    await p.waitForTimeout(300);
+    await p.screenshot({ path: "node_modules/" + n + ".png" });
+  };
+  const btn = (t) => p.getByRole("button", { name: t, exact: true });
+  const title = p.getByLabel("Название задачи", { exact: true });
+  const q = p.locator(".taskRow").filter({ hasText: "Записать идею" }).first();
+  await shot("boardQA");
+  await p
+    .getByLabel("Новая задача", { exact: true })
+    .fill("Подготовить рюкзак");
+  await p.getByLabel("Настроить задачу", { exact: true }).click();
+  const sliders = p.locator(".weights input[type=range]");
+  const allocation = () =>
+    sliders.evaluateAll((list) => list.map((el) => el.valueAsNumber));
+  await sliders.first().fill("37");
+  assert.deepEqual(await allocation(), [37, 0, 63, 0, 0]);
+  await click("Поровну");
+  await sliders.nth(1).fill("33");
+  assert.deepEqual(await allocation(), [17, 33, 17, 17, 16]);
+  const noXP = p.getByRole("checkbox", { name: "Без XP", exact: true });
+  await noXP.check();
+  assert.equal(await sliders.count(), 0);
+  await noXP.uncheck();
+  assert.deepEqual(await allocation(), [17, 33, 17, 17, 16]);
+  await p.locator(".xpSettings").scrollIntoViewIfNeeded();
+  await shot("xp-weights");
+  await noXP.check();
+  await click("Сохранить · Без XP");
+  const plain = p.locator(".taskRow").filter({ hasText: "Подготовить рюкзак" });
+  await plain.locator("strong").getByText("Без XP").waitFor();
+  await p.reload();
+  await click("Задачи");
+  await plain.getByLabel("Выполнить", { exact: true }).click();
+  await p
+    .getByRole("status")
+    .filter({ hasText: "Выполнено · Без XP" })
+    .waitFor();
+  await click("Готово");
+  await plain.locator("strong").getByText("Без XP").waitFor();
+  await click("Открытые");
+  await click("+ Привычка");
+  await title.fill("Записать идею");
+  await p.getByLabel("Время", { exact: true }).fill("09:30");
+  await click("+ Подзадача");
+  await p.getByLabel("Подзадача 1", { exact: true }).fill("Выбрать тему");
+  await p.locator(".measureToggle").click();
+  await p.getByLabel("Количество", { exact: true }).fill("3");
+  await shot("advancedQA");
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+    false,
+  );
+  await p.getByText(/^Сохранить ·/).click();
+  await q.waitFor();
+  await q.locator("input[type=checkbox]").click();
+  await p.locator(".taskSteps input:checked").waitFor();
+  await q.locator("summary").click();
+  await q.getByText("Частично").scrollIntoViewIfNeeded();
+  await shot("actionsQA");
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+    false,
+  );
+  await q.locator("input[type=number]").fill("1");
+  await q.getByText("Частично").click();
+  await p.locator(".noticeLink").waitFor();
+  await p.locator(".notice button").last().click();
+  await shot("xpQA");
+  await q.getByText("В шаблоны").click();
+  await q.getByText("Пропустить").click();
+  await click("Архив");
+  await q.waitFor();
+  await q.locator("summary").click();
+  await q.getByText("Восстановить").click();
+  await click("Сегодня");
+  await q.waitFor();
+  if (!(await q.locator("details").evaluate((el) => el.open)))
+    await q.locator("summary").click();
+  await q.getByText("Перенести", { exact: true }).click();
+  await q.getByText("Завтра", { exact: true }).click();
+  await q.waitFor({ state: "detached" });
+  await click("Впереди");
+  await q.waitFor();
+  await p.reload();
+  await click("Задачи");
+  await click("Впереди");
+  await p.locator(".taskRow").filter({ hasText: "1/3" }).first().waitFor();
+  await p.setViewportSize({ width: 1280, height: 840 });
+  await shot("boardWideQA");
+  await click("Шаблоны");
+  await p.locator(".templateShelf button").first().click();
+  await title.waitFor();
+  assert.equal(await title.inputValue(), "Записать идею");
+  await p.getByText(/^Сохранить ·/).click();
+  await click("Повторы");
+  await p.locator(".routinePanel summary").click();
+  await click("Остановить");
+  await p.locator(".routinePanel").waitFor({ state: "detached" });
+  await shot("stoppedQA");
+  await click("Открытые");
+  await p.getByLabel("Новая задача").fill("Проба");
+  await p.locator(".quickDates button").nth(0).click();
+  await p.getByLabel("Добавить задачу").click();
+  await click("Сегодня");
+  const row = p.locator(".taskRow").filter({ hasText: "Проба" }).first();
+  await row.locator("summary").click();
+  await row.getByText("Дублировать").click();
+  await title.fill("Заменить лампу");
+  await p.getByText(/^Сохранить ·/).click();
+  await click("Сегодня");
+  await row.getByLabel("Выполнить", { exact: true }).click();
+  await p.locator(".noticeLink").waitFor();
+  await shot("finishedQA");
+  await click("Готово");
+  await row.locator("summary").click();
+  await row.getByText("Удалить").click();
+  await row.waitFor({ state: "detached" });
+  await click("Архив");
+  await row.locator("summary").click();
+  await row.getByText("Восстановить").click();
+  await row.locator(".check:disabled").waitFor();
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+    false,
+  );
+  console.log("CHECKS OK");
+} catch (e) {
+  process.exitCode = 1;
+  console.log(e.message);
+  await p.screenshot({ path: "node_modules/errorQA.png" });
+  console.log((await p.locator("body").innerText()).slice(-400));
+} finally {
+  await browser.close();
+  server.httpServer.close();
+}

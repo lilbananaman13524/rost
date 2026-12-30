@@ -1,0 +1,53 @@
+{
+  "name": "rost",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && tsc -p tsconfig.ai.json && vite build",
+    "build:pages": "npm run build -- --mode pages",
+    "test:backups": "node tests/backups.mjs",
+    "ai:bench": "tsx tools/ai/benchmark.ts",
+    "ai:semantic": "tsx tools/ai/semantic.ts",
+    "ai:model": "tsx tools/ai/download.ts",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:room": "node tests/room-browser.mjs",
+    "test:decor": "node tests/decor-browser.mjs",
+    "test:interface": "node tests/interface.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:privacy": "node tests/privacy-browser.mjs",
+    "test:ai": "vite build --mode ai-test && node tests/ai-browser.mjs && tsx tests/ai-auth.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "wardrobe:build": "tsc && node tools/wardrobe/run.mjs all",
+    "wardrobe:qa": "node tools/wardrobe/run.mjs qa",
+    "start": "tsx server/start.js",
+    "test:public": "tsx tests/public.mjs",
+    "db": "tsx server/database.js",
+    "test:db": "tsx tests/database.mjs && tsx tests/interruption.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "dexie": "^4.2.0",
+    "jose": "^6.3.1",
+    "lucide-react": "^0.544.0",
+    "openid-client": "^6.9.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.180.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.180.0",
+    "playwright-core": "^1.55.0",
+    "prettier": "^3",
+    "tsx": "^4",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "^4.4.0"
+  }
+}

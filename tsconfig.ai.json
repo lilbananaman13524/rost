@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node"], "allowImportingTsExtensions": true },
+  "include": [
+    "server/**/*.ts",
+    "tools/ai/**/*.ts",
+    "tests/engine*.ts",
+    "tests/access.test.ts"
+  ]
+}
