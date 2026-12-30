@@ -7,7 +7,6 @@ import {
   CalendarClock,
   CalendarPlus,
   Copy,
-  BookmarkPlus,
   Trash2,
   CornerUpLeft,
   BellOff,
@@ -370,7 +369,7 @@ export function TaskActions({
   remove,
   skip,
   copy,
-  template,
+
   complete,
 }: {
   q: Quest;
@@ -381,7 +380,7 @@ export function TaskActions({
   remove: () => void;
   skip: () => void;
   copy: () => void;
-  template: () => void;
+
   complete: (n: number) => void;
 }) {
   const [date, pick] = useState(q.undated ? day() : q.date);
@@ -487,9 +486,7 @@ export function TaskActions({
           <Copy size={16} />
           Дублировать
         </button>
-        <button onClick={template}>
-          <BookmarkPlus size={16} />В шаблоны
-        </button>
+
         {active && <button onClick={skip}>Пропустить</button>}
         {(active || (q.state === "done" && !q.hidden)) && (
           <button onClick={remove}>

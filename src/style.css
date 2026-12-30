@@ -831,35 +831,6 @@ details[open] .xp b:after {
   cursor: pointer;
   border-bottom: 1px solid var(--line);
 }
-.setting input {
-  appearance: none;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  min-height: 24px;
-  height: 24px;
-  border-radius: 8px;
-  border: 2px solid var(--line);
-  transition:
-    background 0.18s,
-    border-color 0.18s;
-}
-.setting input:checked {
-  background: #a34f38;
-  border-color: #a34f38;
-}
-.setting input:before {
-  content: "";
-  width: 6px;
-  height: 11px;
-  border: solid white;
-  border-width: 0 2px 2px 0;
-  transform: translateY(-1px) rotate(45deg) scale(0);
-  transition: transform 0.18s;
-}
-.setting input:checked:before {
-  transform: translateY(-1px) rotate(45deg);
-}
 .picker {
   position: relative;
   min-width: 0;

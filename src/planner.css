@@ -36,7 +36,6 @@
   width: 18px;
   height: 18px;
 }
-.plannerLinks,
 .repeatPresets,
 .taskButtons {
   display: flex;
@@ -44,7 +43,6 @@
   gap: 7px;
   margin: 9px 0;
 }
-.plannerLinks button,
 .taskButtons button,
 .repeatPresets button,
 .checkEditor button {
@@ -53,18 +51,12 @@
   font-size: 13px;
   border-radius: 12px;
 }
-.plannerLinks button {
-  background: transparent;
-  color: var(--sub);
-  flex: 1;
-}
-.plannerLinks button[aria-expanded="true"],
 .repeatPresets button[aria-pressed="true"] {
   background: var(--tint);
   color: var(--fg);
   border-color: var(--accent);
 }
-.templateShelf,
+
 .routinePanel,
 .schedule,
 .checkEditor:has(input) {
@@ -74,12 +66,6 @@
   background: var(--card);
   margin: 12px 0;
 }
-.templateShelf .row button:first-child {
-  text-align: left;
-  flex: 1;
-  justify-content: start;
-}
-.templateShelf .row + .row,
 .routinePanel > div {
   margin-top: 8px;
 }
@@ -197,15 +183,7 @@
   font-size: 14px;
   cursor: pointer;
 }
-.taskSteps input,
-.checkEditor input[type="checkbox"] {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  min-height: 0;
-  margin: 0;
-  accent-color: var(--accent);
-}
+
 .taskSteps input:checked + span {
   text-decoration: line-through;
   color: var(--sub);
@@ -465,7 +443,6 @@
 .taskRow .grow {
   overflow-wrap: anywhere;
 }
-.plannerLinks button,
 .repeatPresets button,
 .taskButtons button {
   min-height: 42px;
@@ -554,11 +531,7 @@
   color: var(--fg);
   cursor: pointer;
 }
-.weights .xpSettings input {
-  width: 20px;
-  margin: 0;
-  accent-color: var(--accent);
-}
+
 .weights .weightTools {
   align-items: center;
   justify-content: space-between;

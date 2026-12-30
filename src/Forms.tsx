@@ -1,3 +1,4 @@
+import { quadrants, quadrant } from "./planner";
 import { DateTime } from "./DateTime";
 import { distributeWeights } from "./xp";
 import { Check, ChevronDown } from "lucide-react";
@@ -382,6 +383,7 @@ function Editor({
               <input
                 autoComplete="off"
                 type="checkbox"
+                role="switch"
                 checked={unscheduled.value}
                 onChange={(e) => unscheduled.change(e.target.checked)}
               />
@@ -441,25 +443,37 @@ function Editor({
       )}
       {!base && (
         <section className="priority">
-          <h3>Матрица Эйзенхауэра</h3>
-          <div className="grid">
-            <label className="row">
-              Важно
-              <input
-                type="checkbox"
-                checked={!!r.important}
-                onChange={(e) => patch({ important: e.target.checked })}
-              />
-            </label>
-            <label className="row">
-              Срочно
-              <input
-                type="checkbox"
-                checked={!!r.urgent}
-                onChange={(e) => patch({ urgent: e.target.checked })}
-              />
-            </label>
-          </div>
+          <label className="row">
+            Матрица Эйзенхауэра
+            <input
+              type="checkbox"
+              role="switch"
+              checked={r.urgent !== undefined}
+              onChange={(e) =>
+                patch({ urgent: e.target.checked ? false : undefined })
+              }
+            />
+          </label>
+          {r.urgent !== undefined && (
+            <div
+              className="priorityChoices"
+              role="group"
+              aria-label="Квадрант матрицы"
+            >
+              {quadrants.map((title, i) => (
+                <button
+                  type="button"
+                  key={title}
+                  aria-pressed={quadrant(r) === i}
+                  onClick={() =>
+                    patch({ important: i < 2, urgent: i % 2 === 0 })
+                  }
+                >
+                  {title}
+                </button>
+              ))}
+            </div>
+          )}
         </section>
       )}
       <fieldset disabled={locked}>
@@ -573,6 +587,7 @@ function Editor({
             <label>
               <input
                 type="checkbox"
+                role="switch"
                 checked={!!r.noXP}
                 onChange={(e) => patch({ noXP: e.target.checked })}
               />
@@ -668,6 +683,7 @@ function TaskSteps({
           <input
             autoComplete="off"
             type="checkbox"
+            role="switch"
             aria-label={"Отметка шага " + (i + 1)}
             checked={step.done}
             onChange={() =>
@@ -1253,7 +1269,7 @@ export function Builder({
               {
                 ...p.rules[0],
                 noXP: true,
-                urgent: false,
+                urgent: undefined,
                 important: false,
                 stage:
                   p.rules.find(

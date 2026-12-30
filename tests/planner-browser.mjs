@@ -42,6 +42,10 @@ try {
   const title = p.getByLabel("Название задачи", { exact: true });
   const q = p.locator(".taskRow").filter({ hasText: "Записать идею" }).first();
   await shot("boardQA");
+  assert.equal(await p.getByText(/Шаблоны|Привычка/).count(), 0);
+  await p.getByLabel("Новая задача", { exact: true }).fill("Вне матрицы");
+  await p.getByLabel("Добавить задачу").click();
+  await p.getByText("Вне матрицы", { exact: true }).waitFor();
   await p
     .getByLabel("Новая задача", { exact: true })
     .fill("Подготовить рюкзак");
@@ -49,8 +53,18 @@ try {
   const toggle = p.getByLabel("Без XP", { exact: true });
   assert.ok(await toggle.isChecked());
   await toggle.uncheck();
-  await p.getByLabel("Важно", { exact: true }).check();
-  await p.getByLabel("Срочно", { exact: true }).check();
+  const matrixToggle = p.getByRole("switch", { name: "Матрица Эйзенхауэра" });
+  assert.equal(await matrixToggle.isChecked(), false);
+  await matrixToggle.check();
+  const choices = p.locator(".priorityChoices button");
+  assert.equal(await choices.count(), 4);
+  for (const index of [1, 2, 3, 0]) {
+    await choices.nth(index).click();
+    assert.equal(await choices.nth(index).getAttribute("aria-pressed"), "true");
+  }
+  await p.locator(".priority").scrollIntoViewIfNeeded();
+  await shot("priority");
+
   await p.getByRole("combobox", { name: "Навык" }).click();
   assert.equal(await p.getByRole("option").count(), 7);
   await p.getByRole("option", { name: "Обучение" }).click();
@@ -63,7 +77,7 @@ try {
   await click("Поровну");
   await sliders.nth(1).fill("33");
   assert.deepEqual(await allocation(), [17, 33, 17, 17, 16]);
-  const noXP = p.getByRole("checkbox", { name: "Без XP", exact: true });
+  const noXP = p.getByRole("switch", { name: "Без XP", exact: true });
   await noXP.check();
   assert.equal(await sliders.count(), 0);
   await noXP.uncheck();
@@ -85,6 +99,23 @@ try {
     .waitFor();
   await p.locator(".quadrants").scrollIntoViewIfNeeded();
   await shot("matrix");
+  assert.equal(
+    await p.locator(".quadrants").getByText("Вне матрицы").count(),
+    0,
+  );
+  await click("Список задач");
+  await plain.locator("summary").click();
+  await plain.getByText("Изменить / перенести").click();
+  assert.ok(await matrixToggle.isChecked());
+  await matrixToggle.uncheck();
+  assert.equal(await choices.count(), 0);
+  await click("Сохранить · Без XP");
+  await plain.waitFor();
+  await p.reload();
+  await click("Задачи");
+  await click("Матрица Эйзенхауэра");
+  await p.locator(".quadrants").waitFor();
+  assert.equal(await p.locator(".quadrants details").count(), 0);
   await click("Список задач");
   await plain.getByLabel("Выполнить", { exact: true }).click();
   await p
@@ -94,7 +125,8 @@ try {
   await click("Готово");
   await plain.locator("strong").getByText("Без XP").waitFor();
   await click("Открытые");
-  await click("+ Привычка");
+  await click("Повторы");
+  await p.getByLabel("Настроить задачу", { exact: true }).click();
   await title.fill("Записать идею");
   await toggle.uncheck();
   await btn("Дата").click();
@@ -138,7 +170,7 @@ try {
   await p.locator(".noticeLink").waitFor();
   await p.locator(".notice button").last().click();
   await shot("xpQA");
-  await q.getByText("В шаблоны").click();
+
   await q.getByText("Пропустить").click();
   await click("Архив");
   await q.waitFor();
@@ -159,11 +191,6 @@ try {
   await p.locator(".taskRow").filter({ hasText: "1/3" }).first().waitFor();
   await p.setViewportSize({ width: 1280, height: 840 });
   await shot("boardWideQA");
-  await click("Шаблоны");
-  await p.locator(".templateShelf button").first().click();
-  await title.waitFor();
-  assert.equal(await title.inputValue(), "Записать идею");
-  await p.getByText(/^Сохранить ·/).click();
   await click("Повторы");
   await p.locator(".routinePanel summary").click();
   await click("Остановить");

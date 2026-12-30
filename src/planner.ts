@@ -1,5 +1,5 @@
 import { rating } from "./aiContract";
-import { day, rule, task, uid, type Rule } from "./model";
+import { day, rule, uid, type Rule } from "./model";
 
 // Reuse validated task content without carrying an occurrence identity, plan,
 // progress, checked steps, or an expired schedule to a new task.
@@ -14,33 +14,19 @@ export function copyRule(source: Rule, start = day()): Rule {
   });
 }
 
-export const personalTemplates = [
-  {
-    ...task(),
-    title: "Чтение",
-    skill: "Обучение",
-    activity: "Практика",
-    target: 15,
-    unit: "мин",
-    weights: [0, 0, 0, 100, 0],
-  },
-  {
-    ...task(),
-    title: "Прогулка",
-    skill: "Саморазвитие",
-    activity: "Прогулка",
-    target: 20,
-    unit: "мин",
-    weights: [100, 0, 0, 0, 0],
-  },
-  {
-    ...task(),
-    title: "Набросок",
-    skill: "Творчество",
-    activity: "Практика",
-    weights: [0, 100, 0, 0, 0],
-  },
-];
+export const quadrants = [
+  "Важно и срочно",
+  "Важно, не срочно",
+  "Неважно, но срочно",
+  "Неважно и не срочно",
+] as const;
+
+// An unset urgency keeps the task outside the matrix, even if it is starred.
+export function quadrant(rule: Rule): number | undefined {
+  return rule.urgent === undefined
+    ? undefined
+    : (rule.important ? 0 : 2) + (rule.urgent ? 0 : 1);
+}
 
 // A suggestion can update the preview but cannot change ownership or grant XP.
 export function suggestedRule(current: Rule, suggestion: unknown): Rule {

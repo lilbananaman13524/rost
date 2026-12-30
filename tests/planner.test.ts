@@ -1,3 +1,4 @@
+import { quadrant } from "../src/planner";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fresh, task, day, shift, weekday, schema } from "../src/model";
@@ -16,6 +17,11 @@ import {
 import { validate } from "../src/storage";
 import { groupTasks, sortTasks } from "../src/Tasks";
 
+test("A star alone never enrolls a task in the matrix", () => {
+  assert.equal(quadrant(task()), undefined);
+  assert.equal(quadrant({ ...task(), important: true }), undefined);
+  assert.equal(quadrant({ ...task(), important: false, urgent: false }), 3);
+});
 test("All four priorities survive profile validation", () => {
   const state = fresh();
   for (const important of [true, false])

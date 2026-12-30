@@ -155,28 +155,99 @@ main .viewSwitch button {
 main .datePanel button.primary {
   padding: 8px 14px;
 }
-main input.backupSwitch {
+main input[type="checkbox"][role="switch"] {
   appearance: none;
-  background: var(--line);
+  -webkit-appearance: none;
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: 44px;
+  height: 26px;
+  min-height: 26px;
+  margin: 0;
   padding: 3px;
   border: 0;
-  border-radius: 18px;
-  width: 46px;
-  height: 26px;
-  min-height: 0;
+  border-radius: 20px;
   cursor: pointer;
+  background: color-mix(in srgb, var(--sub) 40%, var(--card));
+  transition: background 0.16s;
 }
-main input.backupSwitch:checked {
-  background: #568573;
+main input[type="checkbox"][role="switch"]:checked {
+  background: #487c68;
 }
-.backupSwitch:before {
+main input[role="switch"]::before {
   content: "";
   display: block;
   width: 20px;
   height: 20px;
   border-radius: 50%;
   background: white;
+  box-shadow: 0 1px 3px #152b2533;
+  transition: transform 0.16s;
 }
-.backupSwitch:checked:before {
-  transform: translateX(20px);
+main input[role="switch"]:checked::before {
+  transform: translateX(18px);
+}
+main input[role="switch"]:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+main input[role="switch"]:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.priority > label.row {
+  margin: 0;
+  min-height: 44px;
+  font-weight: 650;
+  color: var(--fg);
+  cursor: pointer;
+}
+.priorityChoices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+.priorityChoices button {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 10px;
+  min-height: 44px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.priorityChoices button::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ca7155;
+  flex: none;
+}
+.priorityChoices button:nth-child(2)::before {
+  background: #699682;
+}
+.priorityChoices button:nth-child(3)::before {
+  background: #ce9b4e;
+}
+.priorityChoices button:nth-child(4)::before {
+  background: #9388ac;
+}
+.priorityChoices button[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: #699682;
+  font-weight: 650;
+}
+.priorityChoices button[aria-pressed="true"]::after {
+  content: "";
+  width: 6px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: 0 4px 4px auto;
 }

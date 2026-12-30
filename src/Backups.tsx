@@ -216,7 +216,6 @@ export function Backups({
           <label className="row">
             Автокопии
             <input
-              className="backupSwitch"
               type="checkbox"
               role="switch"
               checked={status.enabled}

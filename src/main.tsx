@@ -4,7 +4,7 @@ import "./validation";
 import { Backups, useBackups } from "./Backups";
 import { Cloud } from "./cloud";
 import AiStats from "./AiStats";
-import { copyRule, personalTemplates } from "./planner";
+import { copyRule, quadrant, quadrants } from "./planner";
 import {
   byId as wardrobeItems,
   categories as wardrobeCategories,
@@ -545,7 +545,6 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
   const [grouping, groupBy] = useState(0);
   const [difficultyFilter, filterDifficulty] = useState(0);
   const [matrix, setMatrix] = useState(false);
-  const [templatesOpen, showTemplates] = useState(false);
   const [copying, copyMode] = useState(false);
   const [routineId, editRoutine] = useState("");
   const [filtersOpen, showFilters] = useState(false);
@@ -563,9 +562,9 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
     setDraftTitle("");
     schedule(undefined);
   }
-  function useTemplate(source: Rule, series = "", habit = false) {
+  function openTaskCopy(source: Rule, series = "") {
     if (
-      (draftRule || (draftTitle.trim() && !habit)) &&
+      (draftRule || draftTitle.trim()) &&
       !confirm("Заменить текущий черновик?")
     )
       return;
@@ -578,9 +577,10 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
         : viewCategory === "next"
           ? shift(today, 1)
           : today;
-    const template = habit ? source : copyRule(source, due);
+    const template = copyRule(source, due);
     const next = {
       ...template,
+      urgent: series ? source.urgent : undefined,
       date: due,
       days: series ? source.days : template.days,
       until: series ? source.until : "",
@@ -590,7 +590,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
     setDraftTitle(next.title);
     copyMode(true);
     editRoutine(series);
-    showTemplates(false);
+
     newTask(undefined, next.title, due, true);
   }
   function newTask(q?: Quest, title = "", due = today, fromTemplate = false) {
@@ -902,6 +902,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
                       <input
                         autoComplete="off"
                         type="checkbox"
+                        role="switch"
                         checked={step.done}
                         disabled={!active}
                         onChange={(e) => {
@@ -1009,15 +1010,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
                     if (confirm("Убрать задачу в архив? Прогресс сохранится."))
                       commit((d) => setTaskState(d, q.key, "cancel"));
                   }}
-                  copy={() => useTemplate(q)}
-                  template={() =>
-                    commit((d) => {
-                      const copy = copyRule(q);
-                      (d.taskTemplates ??= []).push(copy);
-                    }).then((ok) => {
-                      if (ok) report("Шаблон сохранён");
-                    })
-                  }
+                  copy={() => openTaskCopy(q)}
                 />
               </details>
             </article>
@@ -1383,60 +1376,6 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
             }}
           />
         )}
-        {!brief && (
-          <div className="plannerLinks">
-            <button
-              aria-expanded={templatesOpen}
-              onClick={() => showTemplates(!templatesOpen)}
-            >
-              Шаблоны
-            </button>
-            <button
-              onClick={() =>
-                useTemplate(
-                  {
-                    ...task(today),
-                    noXP: true,
-                    important: viewCategory === "important",
-                    title: draftTitle,
-                    skill: "Личные задачи",
-                    activity: "Привычка",
-                    days: [0, 1, 2, 3, 4, 5, 6],
-                  },
-                  "",
-                  true,
-                )
-              }
-            >
-              + Привычка
-            </button>
-          </div>
-        )}
-        {!brief && templatesOpen && (
-          <section className="templateShelf">
-            {[...(s.taskTemplates ?? []), ...personalTemplates].map((v, i) => (
-              <div key={i} className="row">
-                <button onClick={() => useTemplate(v)}>
-                  {v.title} · {v.target} {v.unit}
-                </button>
-                {i < (s.taskTemplates?.length ?? 0) && (
-                  <button
-                    aria-label={"Удалить шаблон · " + v.title}
-                    onClick={() =>
-                      commit((d) => {
-                        d.taskTemplates = d.taskTemplates?.filter(
-                          (t) => t.id !== v.id,
-                        );
-                      })
-                    }
-                  >
-                    <X size={16} />
-                  </button>
-                )}
-              </div>
-            ))}
-          </section>
-        )}
         {!brief && category === "habit" && !!habits.length && (
           <details className="routinePanel">
             <summary>Расписания привычек · {habits.length}</summary>
@@ -1450,7 +1389,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
                   {r.time} {r.until && "до " + format(r.until)}
                 </small>
                 <div className="taskButtons">
-                  <button onClick={() => useTemplate(r, r.id)}>
+                  <button onClick={() => openTaskCopy(r, r.id)}>
                     Изменить серию
                   </button>
                   <button
@@ -1539,15 +1478,8 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
           )}
           {matrix && !brief ? (
             <div className="quadrants">
-              {[
-                "Важно и срочно",
-                "Важно, не срочно",
-                "Неважно, но срочно",
-                "Неважно и не срочно",
-              ].map((title, i) => {
-                const items = visible.filter(
-                  (q) => (q.important ? 0 : 2) + (q.urgent ? 0 : 1) === i,
-                );
+              {quadrants.map((title, i) => {
+                const items = visible.filter((q) => quadrant(q) === i);
                 return (
                   <section key={title}>
                     <h3>
@@ -1726,6 +1658,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
               <input
                 autoComplete="off"
                 type="checkbox"
+                role="switch"
                 checked={s[k]}
                 aria-labelledby={k + "Label"}
                 aria-describedby={
@@ -1936,6 +1869,7 @@ function App({ initial, enabled }: { initial: State; enabled?: boolean }) {
                       throw Error("Прогресс изменился. Открой задачу заново.");
                     if (v.days.length) r.until = "";
                     Object.assign(v, r, {
+                      urgent: r.urgent,
                       undated,
                       customized: true,
                       updatedAt: new Date().toISOString(),
