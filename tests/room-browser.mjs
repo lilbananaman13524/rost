@@ -513,20 +513,15 @@ try {
   await click("Обставить комнату");
   await click("Мебель");
   const cards = page.locator(".furnGrid");
-  assert.equal(
-    await cards.getByRole("button", { name: "Блокнот", exact: true }).count(),
-    2,
-  );
+  for (const name of ["Скетчбук", "Блокнот"])
+    await cards.getByRole("button", { name, exact: true }).waitFor();
   await page.locator(".furnTabs").getByText("Награды").click();
   await cards.getByText("Гантели", { exact: true }).click();
   await click("В комнате");
   await cards.getByText("Гантели", { exact: true }).click();
   await click("90°");
   await click("К комнате");
-  await cards
-    .getByRole("button", { name: "Блокнот", exact: true })
-    .first()
-    .click();
+  await cards.getByRole("button", { name: "Скетчбук", exact: true }).click();
   await click("Убрать");
   await click("Сохранить");
   await page.locator("canvas[data-motion]").waitFor();

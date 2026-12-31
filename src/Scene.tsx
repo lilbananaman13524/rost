@@ -1111,12 +1111,13 @@ function build(
         label: key === cabinetKey ? "Тумбочка" : assetNames[assetOf(key)],
       })),
     );
-  let ratio = Math.min(devicePixelRatio, 1.65);
   function resize() {
     invalidate();
     const w = root.clientWidth,
       h = root.clientHeight;
     if (!w || !h) return;
+    // Keep phone-sized rooms at display density and bound GPU memory on large screens.
+    const ratio = Math.min(window.devicePixelRatio || 1, Math.sqrt(1_800_000 / (w * h)));
     const size = controls
         ? Math.max(
             3.75 + 0.65 * Math.sin(orbit.getPolarAngle()),
@@ -1131,30 +1132,28 @@ function build(
     camera.right = (size * w) / h;
     camera.left = -camera.right;
     camera.updateProjectionMatrix();
-    if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
     if (
+      renderer.getPixelRatio() !== ratio ||
       canvas.width !== Math.floor(w * ratio) ||
       canvas.height !== Math.floor(h * ratio)
-    )
-      renderer.setSize(w, h);
+    ) {
+      renderer.setDrawingBufferSize(w, h, ratio);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+    }
   }
   if (controls) orbit.addEventListener("change", resize);
   const observer = new ResizeObserver(resize);
   observer.observe(root);
+  window.addEventListener("resize", resize);
   resize();
   const viewer = new T.Vector3();
-  let last = 0,
-    frames = 0,
-    start = performance.now();
+  let last = 0;
   const render = (time: number) => {
     if (!still && time - last < 30) return;
     const elapsed = last ? (time - last) / 1000 : 0;
     const dt = Math.min(0.1, elapsed);
     last = time;
-    if (++frames === 45 && time - start > 2400) {
-      ratio = 0.85;
-      resize();
-    }
     if (ready) {
       resident ??= new Resident(
         plan,
@@ -1221,6 +1220,7 @@ function build(
   visibility();
   return () => {
     document.removeEventListener("visibilitychange", visibility);
+    window.removeEventListener("resize", resize);
     closed = true;
     if (pending !== undefined) cancelAnimationFrame(pending);
     live.current = null;
